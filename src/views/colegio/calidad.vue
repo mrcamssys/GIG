@@ -1,12 +1,11 @@
 <template>
   <section class="college-section">
-    <p class="college-section__eyebrow">Calidad educativa · Agenda 2020</p>
+    <p class="college-section__eyebrow">Calidad educativa</p>
     <h2>Mejorar para ofrecer una formación integral.</h2>
     <p class="college-section__lead">
-      La Agenda Institucional 2020 define la calidad como el fortalecimiento
-      continuo de los procesos educativos, convivenciales y comunitarios, para
-      que cada estudiante desarrolle competencias en las distintas dimensiones
-      de su vida.
+      La calidad educativa busca fortalecer continuamente los procesos
+      educativos, convivenciales y comunitarios, para que cada estudiante
+      desarrolle competencias en las distintas dimensiones de su vida.
     </p>
 
     <article class="college-quality-policy">
@@ -53,8 +52,7 @@
     </ol>
 
     <p class="college-source-note">
-      Contenido organizado a partir de la Agenda Institucional 2020. Confirma
-      con el colegio si esta política y sus objetivos siguen vigentes.
+      Política y objetivos de calidad institucional organizados para su consulta.
     </p>
   </section>
 </template>

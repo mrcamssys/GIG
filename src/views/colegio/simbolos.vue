@@ -1,6 +1,6 @@
 <template>
   <section class="college-section">
-    <p class="college-section__eyebrow">Identidad institucional · Agenda 2020</p>
+    <p class="college-section__eyebrow">Identidad institucional</p>
     <h2>Símbolos que representan a la comunidad.</h2>
     <p class="college-section__lead">
       La bandera, el escudo y el himno reúnen elementos que expresan la
@@ -114,7 +114,7 @@
     </article>
 
     <p class="college-source-note">
-      Descripciones y letra organizadas a partir de la Agenda Institucional 2020.
+      Símbolos y letra organizados para facilitar su consulta.
     </p>
   </section>
 </template>

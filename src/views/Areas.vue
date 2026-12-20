@@ -42,7 +42,7 @@
         </div>
 
         <section class="college-section">
-          <p class="college-section__eyebrow">Aprendizaje · Agenda Institucional 2020</p>
+          <p class="college-section__eyebrow">Aprendizaje · Plan de estudios</p>
           <h2>Explora las áreas por etapa educativa.</h2>
           <p class="college-section__lead">
             Consulta las asignaturas agrupadas por nivel. En preescolar se
@@ -107,7 +107,8 @@
             propuesta pedagógica para presentar el plan; no afirman que el PEI
             haya adoptado oficialmente esos modelos. Las etapas de desarrollo
             son orientativas y no determinan el ritmo de cada estudiante. El
-            plan fue transcrito de la Agenda Institucional 2020.
+            contenido se organizó a partir de la información institucional
+            disponible.
           </p>
         </section>
       </div>

@@ -58,7 +58,7 @@
     <section class="rectoria-functions" aria-labelledby="rectoria-functions-title">
       <header class="rectoria-functions__heading">
         <div>
-          <p class="college-section__eyebrow">Agenda Institucional 2020 · 16 funciones</p>
+          <p class="college-section__eyebrow">Responsabilidades rectorales · 16 funciones</p>
           <h3 id="rectoria-functions-title">¿Cómo se organiza el liderazgo?</h3>
         </div>
         <span aria-hidden="true">01 — 16</span>
@@ -87,8 +87,8 @@
     </section>
 
     <p class="college-source-note">
-      Información y funciones organizadas a partir del apartado «Rectora» de la
-      Agenda Institucional 2020.
+      Responsabilidades de Rectoría organizadas en cuatro ámbitos para facilitar
+      su consulta.
     </p>
   </section>
 </template>

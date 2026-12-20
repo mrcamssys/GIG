@@ -1,6 +1,8 @@
 import { createRouter, createWebHistory } from "vue-router";
 import Home from "../views/Home.vue";
 
+const collegeSectionIds = new Set(["1", "2", "3", "4", "5", "6", "7", "8"]);
+
 const routes = [
   {
     path: "/",
@@ -20,6 +22,11 @@ const routes = [
   {
     path: "/colegio/:id",
     name: "colegioSecciones",
+    beforeEnter(to) {
+      if (!collegeSectionIds.has(String(to.params.id))) {
+        return { name: "not-found" };
+      }
+    },
     component: () => import("../views/Colegio.vue")
   },
   {
@@ -35,8 +42,8 @@ const routes = [
   {
     path: "/sedes",
     name: "sedes",
-    meta: { title: "sedes", requiresAuth: false },
-    component: () => import("../views/Sedes.vue")
+    meta: { title: "Sedes", status: "development" },
+    component: () => import("../views/RouteStatus.vue")
   },
   {
     path: "/nadmisiones",
@@ -69,6 +76,16 @@ const routes = [
     name: "block GIG url",
     component: () => import("../views/pagovirtual.vue")
   },
+  {
+    path: "/404",
+    name: "not-found",
+    meta: { title: "Página no encontrada", status: "notFound" },
+    component: () => import("../views/RouteStatus.vue")
+  },
+  {
+    path: "/:pathMatch(.*)*",
+    redirect: { name: "not-found" }
+  }
 
 ];
 

@@ -16,7 +16,7 @@
       </article>
     </div>
     <p class="college-source-note">
-      Valores transcritos y organizados a partir de la Agenda Institucional 2020.
+      Valores institucionales organizados para facilitar su consulta.
     </p>
   </section>
 </template>

@@ -41,7 +41,7 @@
         </div>
 
         <section class="college-section">
-          <p class="college-section__eyebrow">Acompañamiento · Agenda Institucional 2020</p>
+          <p class="college-section__eyebrow">Acompañamiento integral</p>
           <h2>Un espacio para escuchar, acompañar y crecer.</h2>
           <p class="college-section__lead">
             El documento institucional describe un servicio de apoyo académico
@@ -82,7 +82,7 @@
             <span class="college-card__number">OBJETIVO DEL ACOMPAÑAMIENTO</span>
             <h3>Fortalecer el desarrollo de cada estudiante.</h3>
             <p>
-              La Agenda 2020 propone fortalecer las dimensiones afectiva,
+              El acompañamiento busca fortalecer las dimensiones afectiva,
               personal, emocional, cognitiva, social y evolutiva del estudiante
               con miras a optimizar su proceso de desarrollo.
             </p>
@@ -91,7 +91,7 @@
           <section id="funciones" aria-labelledby="orientation-functions-title">
             <header class="college-support-section-heading">
               <div>
-                <p class="college-section__eyebrow">Orientación y trabajo social · Agenda 2020</p>
+                <p class="college-section__eyebrow">Orientación y trabajo social</p>
                 <h3 id="orientation-functions-title">¿Cómo acompaña el servicio?</h3>
               </div>
               <span aria-hidden="true">10 FUNCIONES</span>
@@ -121,7 +121,7 @@
 
           <p class="college-source-note">
             Información organizada a partir del apartado «Servicios de apoyo:
-            Orientación y Trabajo Social» de la Agenda Institucional 2020.
+            Orientación y Trabajo Social».
           </p>
         </section>
       </div>

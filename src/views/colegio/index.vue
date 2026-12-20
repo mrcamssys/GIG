@@ -1,12 +1,11 @@
 <template>
   <section class="college-section">
-    <p class="college-section__eyebrow">Proyecto educativo · Agenda 2020</p>
+    <p class="college-section__eyebrow">Proyecto educativo · Comunidad escolar</p>
     <h2>Una comunidad que aprende, participa y crece.</h2>
     <p class="college-section__lead">
       El Gimnasio Integral Guatiquía orienta su propuesta al desarrollo humano,
-      la convivencia y la formación ética. La Agenda Institucional 2020 reúne
-      objetivos, valores y experiencias para acompañar a cada estudiante en la
-      construcción de su proyecto de vida.
+      la convivencia y la formación ética. Sus objetivos, valores y experiencias
+      acompañan a cada estudiante en la construcción de su proyecto de vida.
     </p>
 
     <article class="college-objective">
@@ -28,13 +27,13 @@
       <RouterLink class="college-card" to="/colegio/4">
         <span class="college-card__number">02 / PARTICIPACIÓN</span>
         <h3>Gobierno escolar</h3>
-        <p>Conoce los órganos y las formas de participación descritos en la agenda.</p>
+        <p>Conoce los órganos y las formas de participación del Gobierno Escolar.</p>
         <span class="college-text-link">Explorar la participación <span aria-hidden="true">→</span></span>
       </RouterLink>
       <RouterLink class="college-card" to="/colegio/5">
         <span class="college-card__number">03 / MEJORA</span>
         <h3>Calidad educativa</h3>
-        <p>Revisa la política y los objetivos de calidad transcritos.</p>
+        <p>Revisa la política y los objetivos de calidad institucional.</p>
         <span class="college-text-link">Ver objetivos <span aria-hidden="true">→</span></span>
       </RouterLink>
       <RouterLink class="college-card" to="/colegio/7">
@@ -55,8 +54,8 @@
     <p class="college-section__eyebrow">Vida escolar</p>
     <h3>Actividades y bienestar</h3>
     <p>
-      La agenda menciona actividades extracurriculares y servicios que
-      acompañan el desarrollo personal, académico y comunitario.
+      Las actividades extracurriculares y los servicios de bienestar acompañan
+      el desarrollo personal, académico y comunitario.
     </p>
     <ul class="college-chip-list" aria-label="Actividades extracurriculares">
       <li>Artes y música</li>
@@ -79,7 +78,7 @@
       <summary>Orientación y trabajo social</summary>
       <div class="college-accordion__body">
         <p>
-          La Agenda Institucional 2020 describe este servicio como un apoyo a
+          El servicio de orientación y trabajo social ofrece acompañamiento a
           estudiantes en los ámbitos personal, familiar, académico y social.
         </p>
         <ul>
@@ -98,9 +97,8 @@
     </details>
 
     <p class="college-source-note">
-      El contenido de esta sección se organizó a partir de la Agenda
-      Institucional 2020. Confirma con el colegio la vigencia de actividades,
-      servicios y lineamientos.
+      Explora las secciones para conocer los principales componentes del
+      proyecto educativo y la vida escolar.
     </p>
   </section>
 </template>

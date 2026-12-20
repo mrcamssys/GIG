@@ -1,11 +1,10 @@
 <template>
   <section class="college-section">
-    <p class="college-section__eyebrow">Aprendizaje · Agenda 2020</p>
+    <p class="college-section__eyebrow">Aprendizaje · Plan de estudios</p>
     <h2>Áreas y asignaturas por nivel.</h2>
     <p class="college-section__lead">
-      La Agenda Institucional 2020 organiza el plan de estudios desde
-      preescolar hasta educación media. Explora cada nivel para consultar las
-      áreas y asignaturas transcritas.
+      Consulta las áreas y asignaturas disponibles para cada nivel, desde
+      preescolar hasta educación media.
     </p>
 
     <div class="college-study-grid">
@@ -32,9 +31,7 @@
     </div>
 
     <p class="college-source-note">
-      Plan de estudios organizado a partir de la Agenda Institucional 2020.
-      La oferta académica puede actualizarse; consulta al colegio para confirmar
-      las áreas y asignaturas vigentes.
+      Áreas y asignaturas agrupadas por nivel educativo para facilitar su consulta.
     </p>
   </section>
 </template>

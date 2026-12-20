@@ -2,15 +2,15 @@
   <section class="college-section college-governance">
     <header class="college-governance__masthead">
       <div>
-        <p class="college-section__eyebrow">Agenda Institucional 2020 · Comunidad educativa</p>
+        <p class="college-section__eyebrow">Gobierno escolar · Comunidad educativa</p>
         <h2>Gobierno escolar.</h2>
       </div>
       <span class="college-governance__mark" aria-hidden="true">04</span>
     </header>
 
     <p class="college-section__lead">
-      La Agenda Institucional 2020 describe los órganos de dirección,
-      participación, evaluación y convivencia que organizan la vida escolar.
+      El Gobierno Escolar articula los órganos de dirección, participación,
+      evaluación y convivencia que organizan la vida escolar.
       Explora cada apartado para conocer sus responsabilidades y composición.
     </p>
 
@@ -49,7 +49,7 @@
             </ol>
           </template>
           <template v-if="body.members.length">
-            <h4>{{ body.membersTitle || "Integrantes según la agenda" }}</h4>
+            <h4>{{ body.membersTitle || "Integrantes descritos" }}</h4>
             <ul>
               <li v-for="(member, index) in body.members" :key="`${body.title}-member-${index}`">
                 {{ member }}
@@ -62,9 +62,8 @@
     </div>
 
     <p class="college-source-note">
-      Esta estructura se organizó a partir de la Agenda Institucional 2020.
-      Algunas frases del documento original requieren cotejo; los integrantes
-      y funciones pueden actualizarse por decisión institucional.
+      La información se organiza por instancias para facilitar la consulta de
+      sus funciones y composición.
     </p>
   </section>
 </template>
@@ -97,8 +96,6 @@ const governingBodies = [
       "Un representante de los exalumnos.",
       "Un representante del sector productivo."
     ],
-    note:
-      "La Agenda 2020 recomienda cotejar con el original la redacción de una de las funciones consultivas."
   },
   {
     title: "Consejo Académico",

@@ -56,7 +56,7 @@
     </p>
 
     <hr class="college-rule">
-    <p class="college-section__eyebrow">Agenda Institucional 2020</p>
+    <p class="college-section__eyebrow">Propósitos del proyecto educativo</p>
     <h3>Objetivos institucionales</h3>
     <article class="college-objective">
       <span class="college-card__number">OBJETIVO GENERAL</span>
@@ -88,8 +88,8 @@
       </li>
     </ul>
     <p class="college-source-note">
-      Los objetivos anteriores se organizaron a partir de la Agenda
-      Institucional 2020.
+      Los objetivos institucionales se presentan de forma organizada para
+      facilitar su consulta.
     </p>
   </section>
 </template>
