@@ -221,7 +221,7 @@ const quickLinks = [
   { label: "El Colegio", to: "/colegio", icon: "icon-office" },
   { label: "Áreas del Saber", to: "/areas", icon: "icon-books" },
   { label: "Orientación y Psicología", to: "/escolares", icon: "icon-lifebuoy" },
-  { label: "Sedes", to: "/sedes", icon: "icon-location2" },
+  { label: "Comunicados", to: "/sedes", icon: "icon-file-text" },
   { label: "Admisiones", to: "/nadmisiones", icon: "icon-file-text" },
   { label: "Rectoría", to: "/rectoria", icon: "icon-user-tie" },
   { label: "Capacitaciones", to: "/plataformas", icon: "icon-display" },

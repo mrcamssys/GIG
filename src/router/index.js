@@ -45,7 +45,7 @@ const routes = [
   {
     path: "/sedes",
     name: "sedes",
-    meta: { title: "Sedes" },
+    meta: { title: "Comunicados" },
     component: () => import("../views/Sedes.vue")
   },
   {
