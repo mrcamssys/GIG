@@ -19,7 +19,10 @@
     </article>
 
     <div class="college-card-grid">
-      <article class="college-card">
+      <article
+        class="college-card mission-vision-card"
+        :style="{ '--card-background': 'url(' + baseUrl() + 'fondos/mision.jpg)' }"
+      >
         <span class="college-card__number">01 / MISIÓN</span>
         <h3>Educar para la autonomía</h3>
         <p>
@@ -34,7 +37,10 @@
           acompañar la construcción de criterio, autonomía y libertad.
         </p>
       </article>
-      <article class="college-card">
+      <article
+        class="college-card mission-vision-card"
+        :style="{ '--card-background': 'url(' + baseUrl() + 'fondos/vision.jpg)' }"
+      >
         <span class="college-card__number">02 / VISIÓN</span>
         <h3>Una comunidad de alta calidad</h3>
         <p>
@@ -96,6 +102,11 @@
 
 <script>
 export default {
-  name: "ColegioMisionVision"
+  name: "ColegioMisionVision",
+  methods: {
+    baseUrl() {
+      return import.meta.env.BASE_URL;
+    }
+  }
 };
 </script>

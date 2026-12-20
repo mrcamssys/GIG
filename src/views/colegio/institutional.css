@@ -13,7 +13,10 @@
   max-width: 1440px;
   margin: 0 auto 2.5rem;
   color: var(--college-ink);
-  background: #fff;
+  background-color: #fff;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.93)), var(--site-paper-image);
+  background-position: center top;
+  background-size: cover;
   box-shadow: 0 16px 48px rgba(11, 47, 92, 0.08);
 }
 
@@ -26,8 +29,9 @@
   padding: clamp(2.5rem, 6vw, 5rem);
   color: #fff;
   background:
-    radial-gradient(ellipse at 85% 20%, rgba(7, 91, 71, 0.35), transparent 34%),
-    linear-gradient(118deg, var(--college-blue-dark), var(--college-blue) 72%, var(--college-green));
+    radial-gradient(ellipse at 86% 18%, rgba(8, 127, 91, 0.48), transparent 38%),
+    linear-gradient(112deg, rgba(16, 42, 87, 0.96) 0%, rgba(36, 87, 214, 0.84) 54%, rgba(8, 127, 91, 0.88) 100%),
+    var(--site-hero-image) center / cover no-repeat;
 }
 
 .college-hero::after {
@@ -259,7 +263,192 @@
 }
 
 .rectoria-page__content {
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.rectoria-page__content > .rectoria-content {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+.rectoria-content > h2 {
+  max-width: 850px;
+}
+
+.rectoria-masthead {
+  display: flex;
+  min-height: 94px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1.25rem, 5vw, 4.5rem);
+  color: #fff;
+  background: #263237;
+}
+
+.rectoria-masthead__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.rectoria-masthead__seal {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.rectoria-masthead__name {
+  font-family: Arial, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rectoria-masthead__name small {
+  display: block;
+  margin-top: 0.3rem;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.rectoria-masthead__section {
+  padding-left: 1.2rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.36);
+  font-family: Arial, sans-serif;
+  font-size: 0.92rem;
+}
+
+.rectoria-page__rule {
+  height: 5px;
+  background: linear-gradient(90deg, #087f5b 0 24%, #c5d9cb 24% 100%);
+}
+
+.rectoria-hero {
+  position: relative;
+  display: grid;
+  min-height: 380px;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 0.38fr);
+  align-items: center;
+  gap: 2rem;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4.5rem);
+  color: #fff;
+  background:
+    linear-gradient(115deg, rgba(23, 74, 62, 0.93), rgba(7, 91, 71, 0.85) 68%, rgba(23, 74, 62, 0.9)),
+    var(--site-hero-image) center / cover no-repeat;
+}
+
+.rectoria-hero::after {
+  position: absolute;
+  right: -5rem;
+  bottom: -15rem;
+  width: 32rem;
+  height: 32rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  content: "";
+}
+
+.rectoria-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.rectoria-breadcrumb {
+  display: flex;
+  gap: 0.55rem;
+  margin-bottom: 2.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.77rem;
+}
+
+.rectoria-breadcrumb a {
+  color: #fff;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+  text-underline-offset: 0.2rem;
+}
+
+.rectoria-hero__eyebrow {
+  margin: 0 0 0.65rem;
+  color: #b9e2cd;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.rectoria-hero h1 {
+  max-width: 760px;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.rectoria-hero__lead {
+  max-width: 620px;
+  margin: 1rem 0 1.35rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+}
+
+.rectoria-hero__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration-color: #b9e2cd;
+  text-underline-offset: 0.28rem;
+}
+
+.rectoria-hero__mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(100%, 245px);
+  aspect-ratio: 1;
+  align-content: center;
+  justify-items: center;
+  justify-self: center;
+  gap: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+}
+
+.rectoria-hero__mark > span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.rectoria-hero__mark small {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
 }
 
 .rectoria-profile {
@@ -271,6 +460,85 @@
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: 20px;
   background: linear-gradient(125deg, var(--college-blue-light), var(--college-green-light));
+}
+
+.rectoria-profile > *,
+.rectoria-pedagogy,
+.rectoria-functions,
+.rectoria-links {
+  min-width: 0;
+}
+
+.rectoria-pedagogy {
+  margin: 2.5rem 0;
+}
+
+.rectoria-pedagogy__heading {
+  max-width: 760px;
+  margin-bottom: 1.25rem;
+}
+
+.rectoria-pedagogy__heading h3 {
+  margin-bottom: 0.6rem;
+  color: var(--college-blue-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.rectoria-pedagogy__heading p:last-child {
+  margin: 0;
+  color: var(--college-muted);
+  line-height: 1.7;
+}
+
+.rectoria-pedagogy__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.rectoria-pedagogy-card {
+  min-width: 0;
+  padding: 1.35rem;
+  border-top: 3px solid var(--college-green);
+  background: #f4f8f5;
+}
+
+.rectoria-pedagogy-card:nth-child(2) {
+  border-top-color: var(--college-blue);
+  background: #f3f6fb;
+}
+
+.rectoria-pedagogy-card:nth-child(3) {
+  border-top-color: var(--college-accent);
+  background: #fbf8f1;
+}
+
+.rectoria-pedagogy-card__number {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--college-green-dark);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.rectoria-pedagogy-card h4 {
+  margin: 0 0 0.55rem;
+  color: var(--college-blue-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.rectoria-pedagogy-card p {
+  margin: 0;
+  color: var(--college-muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
 }
 
 .rectoria-profile__identity h3 {
@@ -295,7 +563,7 @@
   font-weight: 700;
 }
 
-.rectoria-profile__photo {
+.rectoria-profile__monogram {
   display: flex;
   min-height: 230px;
   flex-direction: column;
@@ -303,26 +571,31 @@
   justify-content: center;
   gap: 0.65rem;
   padding: 1.25rem;
-  border: 2px dashed #9aafc0;
+  border: 1px solid rgba(23, 74, 62, 0.2);
   border-radius: 16px;
   color: var(--college-blue-dark);
-  background: rgba(255, 255, 255, 0.72);
+  background: linear-gradient(140deg, #fff, #e8f2ed);
   text-align: center;
 }
 
-.rectoria-profile__photo > span:first-child {
-  color: var(--college-green);
-  font-size: 2.4rem;
+.rectoria-profile__monogram > span {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--college-green);
+  font-size: 2rem;
 }
 
-.rectoria-profile__photo strong {
+.rectoria-profile__monogram strong {
   font-size: 0.95rem;
 }
 
-.rectoria-profile__photo > span:last-child {
+.rectoria-profile__monogram small {
   color: var(--college-muted);
   font-size: 0.78rem;
-  line-height: 1.5;
 }
 
 .rectoria-functions {
@@ -474,6 +747,20 @@
 
 .college-values-grid .college-card:nth-child(3n) {
   border-top: 3px solid var(--college-accent);
+}
+
+.college-values-grid .college-card {
+  background-color: #fff;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), var(--value-background);
+  background-position: center;
+  background-size: cover;
+}
+
+.mission-vision-card {
+  background-color: #fff;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.91), rgba(255, 255, 255, 0.91)), var(--card-background);
+  background-position: center;
+  background-size: cover;
 }
 
 .college-overview-links .college-card {
@@ -1386,11 +1673,19 @@
 }
 
 @media (max-width: 760px) {
+  .rectoria-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rectoria-hero__mark {
+    display: none;
+  }
+
   .rectoria-profile {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .rectoria-profile__photo {
+  .rectoria-profile__monogram {
     min-height: 190px;
   }
 
@@ -1398,8 +1693,52 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .rectoria-pedagogy__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .rectoria-functions__heading {
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .rectoria-masthead {
+    min-height: 78px;
+    padding-inline: 1rem;
+  }
+
+  .rectoria-masthead__seal {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+    font-size: 0.8rem;
+  }
+
+  .rectoria-masthead__name {
+    max-width: 175px;
+    font-size: 0.7rem;
+  }
+
+  .rectoria-masthead__name small {
+    font-size: 0.63rem;
+  }
+
+  .rectoria-masthead__section {
+    padding-left: 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  .rectoria-hero {
+    min-height: 340px;
+  }
+
+  .rectoria-pedagogy__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rectoria-breadcrumb {
+    margin-bottom: 1.5rem;
   }
 }
 

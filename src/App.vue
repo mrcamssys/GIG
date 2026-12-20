@@ -1,5 +1,5 @@
 <template>
-  <div class="app-shell">
+  <div class="app-shell" :style="siteBackgroundStyle">
     <menux />
     <main class="site-main" :class="{ 'site-main--home': $route.name === 'Home' || $route.name === 'Home2' }">
       <nav class="site-social-bar" aria-label="Redes sociales">
@@ -19,6 +19,15 @@ import Menux from "./components/Menux.vue";
 import Piepagina from "./components/Piepagina.vue";
 export default {
   components: { Menux, Piepagina },
+  computed: {
+    siteBackgroundStyle() {
+      const base = import.meta.env.BASE_URL;
+      return {
+        "--site-paper-image": `url("${base}fondos/background.jpg")`,
+        "--site-hero-image": `url("${base}fondos/fondo.jpeg")`
+      };
+    }
+  }
 };
 </script>
 

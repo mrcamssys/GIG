@@ -1,38 +1,63 @@
 <template>
   <section class="college-section rectoria-content">
-    <p class="college-section__eyebrow">Rectoría · Liderazgo y comunidad</p>
-    <h2>Liderazgo pedagógico al servicio de la comunidad educativa.</h2>
+    <p class="college-section__eyebrow">La gestión de Rectoría</p>
+    <h2 id="mensaje-rectoria">El liderazgo que acompaña el aprendizaje y la vida escolar.</h2>
     <p class="college-section__lead">
-      La Rectoría orienta el proyecto educativo y acompaña el trabajo conjunto
-      de estudiantes, familias y equipo escolar para fortalecer una comunidad
-      respetuosa, participativa y comprometida con el aprendizaje.
+      La Lic. Rubiela Angel Galvis orienta la ejecución del proyecto educativo,
+      coordina la planeación curricular con el equipo escolar y acompaña el
+      mejoramiento de la calidad educativa. Su labor articula el trabajo de
+      docentes, estudiantes y familias alrededor de una formación integral.
     </p>
 
     <section class="rectoria-profile" aria-labelledby="rectoria-profile-title">
       <div class="rectoria-profile__identity">
-        <p class="college-card__number">REPRESENTANTE LEGAL</p>
+        <p class="college-card__number">RECTORA · REPRESENTANTE LEGAL</p>
         <h3 id="rectoria-profile-title">Lic. Rubiela Angel Galvis</h3>
         <p class="rectoria-profile__role">Rectora del Gimnasio Integral Guatiquía</p>
         <p>
-          La Agenda Institucional describe a la rectora como representante legal
-          del establecimiento ante las autoridades educativas y ejecutora de
-          las decisiones del Gobierno Escolar.
+          Desde la Rectoría dirige y supervisa las actividades académicas,
+          organiza el trabajo curricular con los coordinadores y mantiene
+          activos los espacios de participación del Gobierno Escolar.
         </p>
       </div>
-      <div
-        class="rectoria-profile__photo"
-        role="img"
-        aria-label="Espacio reservado para cargar la fotografía de la rectora"
-      >
+      <div class="rectoria-profile__monogram" aria-label="Rectoría del Gimnasio Integral Guatiquía">
         <span class="icon-user-tie" aria-hidden="true"></span>
-        <strong>Fotografía de la rectora</strong>
-        <span>Espacio reservado para añadir su retrato oficial.</span>
+        <strong>Rectoría</strong>
+        <small>Gimnasio Integral Guatiquía</small>
       </div>
     </section>
 
-    <div class="college-card-grid">
+    <section class="rectoria-pedagogy" aria-labelledby="rectoria-pedagogy-title">
+      <header class="rectoria-pedagogy__heading">
+        <p class="college-section__eyebrow">Apuestas pedagógicas institucionales</p>
+        <h3 id="rectoria-pedagogy-title">Una educación que conecta el conocimiento con la vida.</h3>
+        <p>
+          El proyecto educativo que orienta la Rectoría promueve experiencias
+          activas, pensamiento crítico y aprendizajes relacionados con el contexto.
+        </p>
+      </header>
+      <div class="rectoria-pedagogy__grid">
+        <article class="rectoria-pedagogy-card">
+          <span class="rectoria-pedagogy-card__number">01 · EXPERIENCIA</span>
+          <h4>Teoría que se lleva a la práctica</h4>
+          <p>El equilibrio entre conceptos y experiencias ayuda a construir aprendizajes significativos y aplicables.</p>
+        </article>
+        <article class="rectoria-pedagogy-card">
+          <span class="rectoria-pedagogy-card__number">02 · INDAGACIÓN</span>
+          <h4>Pensamiento crítico y autonomía</h4>
+          <p>La propuesta formativa busca que cada estudiante analice, cuestione y construya conocimientos con responsabilidad.</p>
+        </article>
+        <article class="rectoria-pedagogy-card">
+          <span class="rectoria-pedagogy-card__number">03 · COMUNIDAD</span>
+          <h4>Proyectos conectados con el entorno</h4>
+          <p>El trabajo interdisciplinario invita a aprender en colaboración y a responder a necesidades de la comunidad.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="college-card-grid rectoria-links">
       <article class="college-card">
-        <span class="college-card__number">01 · PROYECTO EDUCATIVO</span>
+        <span class="college-card__number">PROYECTO EDUCATIVO</span>
         <h3>Una visión compartida</h3>
         <p>
           La misión y la visión institucionales sirven de guía para las
@@ -43,7 +68,7 @@
         </RouterLink>
       </article>
       <article class="college-card">
-        <span class="college-card__number">02 · PARTICIPACIÓN</span>
+        <span class="college-card__number">PARTICIPACIÓN</span>
         <h3>Diálogo y convivencia</h3>
         <p>
           El liderazgo escolar se fortalece con la participación y el diálogo
@@ -87,8 +112,9 @@
     </section>
 
     <p class="college-source-note">
-      Responsabilidades de Rectoría organizadas en cuatro ámbitos para facilitar
-      su consulta.
+      Las funciones se presentan agrupadas a partir de la información
+      institucional sobre Rectoría. Los énfasis pedagógicos corresponden a los
+      objetivos formativos y de calidad del proyecto educativo institucional.
     </p>
   </section>
 </template>

@@ -51,7 +51,6 @@
         <Gobierno v-else-if="currentSection === '4'" />
         <Calidad v-else-if="currentSection === '5'" />
         <Valores v-else-if="currentSection === '3'" />
-        <Rectoria v-else-if="currentSection === '6'" />
         <PlanEstudios v-else-if="currentSection === '7'" />
         <Simbolos v-else-if="currentSection === '8'" />
         <Index v-else />
@@ -66,7 +65,6 @@ import MisionVision from "./colegio/mision_vision.vue";
 import Valores from "./colegio/valores.vue";
 import Gobierno from "./colegio/gobierno.vue";
 import Calidad from "./colegio/calidad.vue";
-import Rectoria from "./colegio/rectoria.vue";
 import PlanEstudios from "./colegio/plan_estudios.vue";
 import Simbolos from "./colegio/simbolos.vue";
 import Index from "./colegio/index.vue";
@@ -78,9 +76,8 @@ const sections = [
   { id: "3", number: "03", title: "Valores", path: "/colegio/3" },
   { id: "4", number: "04", title: "Gobierno escolar", path: "/colegio/4" },
   { id: "5", number: "05", title: "Calidad educativa", path: "/colegio/5" },
-  { id: "6", number: "06", title: "Rectoría", path: "/colegio/6" },
-  { id: "7", number: "07", title: "Plan de estudios", path: "/colegio/7" },
-  { id: "8", number: "08", title: "Símbolos e himno", path: "/colegio/8" }
+  { id: "7", number: "06", title: "Plan de estudios", path: "/colegio/7" },
+  { id: "8", number: "07", title: "Símbolos e himno", path: "/colegio/8" }
 ];
 
 export default {
@@ -91,7 +88,6 @@ export default {
     Valores,
     Gobierno,
     Calidad,
-    Rectoria,
     PlanEstudios,
     Simbolos,
     Index

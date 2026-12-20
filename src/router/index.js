@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import Home from "../views/Home.vue";
 
-const collegeSectionIds = new Set(["1", "2", "3", "4", "5", "6", "7", "8"]);
+const collegeSectionIds = new Set(["1", "2", "3", "4", "5", "7", "8"]);
 
 const routes = [
   {
@@ -23,6 +23,9 @@ const routes = [
     path: "/colegio/:id",
     name: "colegioSecciones",
     beforeEnter(to) {
+      if (String(to.params.id) === "6") {
+        return { name: "rectoria" };
+      }
       if (!collegeSectionIds.has(String(to.params.id))) {
         return { name: "not-found" };
       }
@@ -42,8 +45,8 @@ const routes = [
   {
     path: "/sedes",
     name: "sedes",
-    meta: { title: "Sedes", status: "development" },
-    component: () => import("../views/RouteStatus.vue")
+    meta: { title: "Sedes" },
+    component: () => import("../views/Sedes.vue")
   },
   {
     path: "/nadmisiones",

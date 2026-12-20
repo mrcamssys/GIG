@@ -3,7 +3,7 @@
     <section class="home-hero" aria-labelledby="home-title">
       <img
         class="home-hero__photo"
-        :src="baseUrl() + 'fondos/pagina_principal.png'"
+        :src="baseUrl() + 'fondos/pagina_principal.jpg.jpg'"
         alt=""
         aria-hidden="true"
       >
@@ -25,6 +25,67 @@
         </div>
       </div>
       <span class="home-hero__signature" aria-hidden="true">GIG</span>
+    </section>
+
+    <section class="home-story" aria-labelledby="home-story-title">
+      <div class="home-story__copy">
+        <p class="home-eyebrow">Nuestro proyecto educativo</p>
+        <h2 id="home-story-title">Aprender, convivir y crecer en comunidad.</h2>
+        <p class="home-story__intro">
+          El PEI del Gimnasio Integral Guatiquía propone una formación integral,
+          con convivencia pacífica y estudiantes que desarrollan pensamiento
+          analítico y crítico para participar en su entorno.
+        </p>
+        <div class="home-story__principles">
+          <article>
+            <span class="home-story__number">01</span>
+            <div>
+              <h3>Aprender haciendo</h3>
+              <p>Equilibrar teoría y práctica para lograr aprendizajes significativos.</p>
+            </div>
+          </article>
+          <article>
+            <span class="home-story__number">02</span>
+            <div>
+              <h3>Crear en equipo</h3>
+              <p>Desarrollar proyectos interdisciplinarios vinculados con las necesidades de la comunidad.</p>
+            </div>
+          </article>
+          <article>
+            <span class="home-story__number">03</span>
+            <div>
+              <h3>Formación con valores</h3>
+              <p>Promover autonomía, colaboración, respeto y responsabilidad en la vida escolar.</p>
+            </div>
+          </article>
+        </div>
+        <RouterLink class="home-text-link" to="/colegio/1">
+          Conoce el proyecto educativo <span aria-hidden="true">→</span>
+        </RouterLink>
+      </div>
+
+      <div class="home-collage" aria-label="Estudiantes del Gimnasio Integral Guatiquía en actividades escolares">
+        <figure class="home-collage__item home-collage__item--feature">
+          <img :src="baseUrl() + 'fondos/honestidad.jpg'" alt="Estudiantes trabajan juntos en una actividad de aula." loading="lazy">
+          <figcaption>Aprendizaje activo</figcaption>
+        </figure>
+        <figure class="home-collage__item home-collage__item--teamwork">
+          <img :src="baseUrl() + 'fondos/equidad.jpg'" alt="Estudiantes colaboran alrededor de una actividad escolar." loading="lazy">
+          <figcaption>Trabajo en equipo</figcaption>
+        </figure>
+        <figure class="home-collage__item home-collage__item--community">
+          <img :src="baseUrl() + 'fondos/fondo.jpeg'" alt="Comunidad estudiantil participa en una actividad cultural." loading="lazy">
+          <figcaption>Vida en comunidad</figcaption>
+        </figure>
+        <figure class="home-collage__item home-collage__item--classroom">
+          <img :src="baseUrl() + 'fondos/respeto.jpg'" alt="Estudiantes comparten una experiencia de aprendizaje en el aula." loading="lazy">
+          <figcaption>Convivencia escolar</figcaption>
+        </figure>
+        <figure class="home-collage__item home-collage__item--project">
+          <img :src="baseUrl() + 'fondos/perseverancia.jpg'" alt="Estudiantes exploran y aprenden juntos al aire libre." loading="lazy">
+          <figcaption>Aprender explorando</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="home-directory" aria-labelledby="home-directory-title">
