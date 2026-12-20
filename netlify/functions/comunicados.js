@@ -12,8 +12,16 @@ exports.handler = async (event) => {
   }
 
   const { MS_TENANT_ID: tenantId, MS_CLIENT_ID: clientId, MS_CLIENT_SECRET: clientSecret } = process.env;
-  if (!tenantId || !clientId || !clientSecret) {
-    return response(503, { message: "El servicio de comunicados aún no está configurado." });
+  const missingVariables = [
+    !tenantId && "MS_TENANT_ID",
+    !clientId && "MS_CLIENT_ID",
+    !clientSecret && "MS_CLIENT_SECRET"
+  ].filter(Boolean);
+  if (missingVariables.length) {
+    return response(503, {
+      message: "El servicio de comunicados aún no está configurado.",
+      missingVariables
+    });
   }
 
   try {
