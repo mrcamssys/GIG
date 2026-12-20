@@ -88,67 +88,21 @@
       </section>
     </div>
 
-    <div
-      v-if="featuredDocument"
-      class="comunicados-modal-backdrop"
-      @click.self="closeFeatured"
-      @keydown.esc.window="closeFeatured"
-    >
-      <section
-        class="comunicados-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="comunicados-modal-title"
-      >
-        <button
-          class="comunicados-modal__close"
-          type="button"
-          aria-label="Cerrar comunicado destacado"
-          @click="closeFeatured"
-        >×</button>
-        <div class="comunicados-modal__banner">
-          <img :src="asset('logos/logo.png')" alt="Escudo del Gimnasio Integral Guatiquía">
-          <p>Gimnasio Integral Guatiquía</p>
-          <span>Comunicado reciente</span>
-        </div>
-        <div class="comunicados-modal__body">
-          <p class="comunicados-modal__eyebrow">{{ featuredDocument.folderName }}</p>
-          <h2 id="comunicados-modal-title">{{ featuredDocument.name }}</h2>
-          <p class="comunicados-modal__date">
-            Publicado {{ formatDate(featuredDocument.lastModifiedDateTime) }}
-          </p>
-          <p class="comunicados-modal__intro">
-            Consulta la información completa en el documento institucional.
-          </p>
-          <div class="comunicados-modal__actions">
-            <a :href="featuredDocument.webUrl" target="_blank" rel="noopener noreferrer">
-              Abrir documento <span aria-hidden="true">↗</span>
-            </a>
-            <button type="button" @click="closeFeatured">Seguir en comunicados</button>
-          </div>
-        </div>
-      </section>
-    </div>
   </main>
 </template>
 
 <script>
 import "./colegio/institutional.css";
 
-const DISMISSED_DOCUMENT_KEY = "gig-dismissed-featured-communication";
-
 export default {
   name: "ComunicadosPage",
   data() {
-    return { folders: [], loading: true, error: "", featuredDocument: null };
+    return { folders: [], loading: true, error: "" };
   },
   mounted() {
     this.loadCommunications();
   },
   methods: {
-    asset(path) {
-      return `${import.meta.env.BASE_URL}${path}`;
-    },
     async loadCommunications() {
       this.loading = true;
       this.error = "";
@@ -157,36 +111,11 @@ export default {
         const payload = await result.json();
         if (!result.ok) throw new Error(payload.message || "No fue posible cargar los comunicados.");
         this.folders = payload.folders || [];
-        this.showLatestCommunication();
       } catch (error) {
         this.error = error.message || "No fue posible cargar los comunicados.";
       } finally {
         this.loading = false;
       }
-    },
-    showLatestCommunication() {
-      const latest = this.folders
-        .flatMap((folder) => folder.documents.map((document) => ({ ...document, folderName: folder.name })))
-        .sort((a, b) => new Date(b.lastModifiedDateTime) - new Date(a.lastModifiedDateTime))[0];
-      if (!latest) return;
-
-      let dismissedId = "";
-      try {
-        dismissedId = window.sessionStorage.getItem(DISMISSED_DOCUMENT_KEY) || "";
-      } catch {
-        dismissedId = "";
-      }
-      if (dismissedId !== latest.id) this.featuredDocument = latest;
-    },
-    closeFeatured() {
-      if (this.featuredDocument) {
-        try {
-          window.sessionStorage.setItem(DISMISSED_DOCUMENT_KEY, this.featuredDocument.id);
-        } catch {
-          // The modal can still close when browser storage is unavailable.
-        }
-      }
-      this.featuredDocument = null;
     },
     formatDate(value) {
       if (!value) return "";
@@ -359,172 +288,9 @@ export default {
   cursor: pointer;
 }
 
-.comunicados-modal-backdrop {
-  position: fixed;
-  z-index: 2000;
-  inset: 0;
-  display: grid;
-  overflow-y: auto;
-  place-items: center;
-  padding: 1rem;
-  background: rgba(5, 20, 39, 0.72);
-  backdrop-filter: blur(5px);
-}
-
-.comunicados-modal {
-  position: relative;
-  width: min(100%, 650px);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 28px 85px rgba(0, 0, 0, 0.34);
-  animation: comunicados-modal-in 180ms ease-out;
-}
-
-.comunicados-modal__close {
-  position: absolute;
-  z-index: 2;
-  top: 0.85rem;
-  right: 0.85rem;
-  display: grid;
-  width: 2.4rem;
-  height: 2.4rem;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 50%;
-  color: #fff;
-  background: rgba(8, 30, 56, 0.6);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.comunicados-modal__banner {
-  display: flex;
-  min-height: 190px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding: 1.6rem 2rem;
-  color: #fff;
-  background-image:
-    linear-gradient(90deg, rgba(10, 39, 78, 0.92), rgba(7, 91, 71, 0.7)),
-    url("/fondos/pagina_principal.jpg");
-  background-position: center, center 40%;
-  background-size: cover;
-}
-
-.comunicados-modal__banner img {
-  width: 3.5rem;
-  height: 3.5rem;
-  margin-bottom: 0.7rem;
-  border: 2px solid rgba(255, 255, 255, 0.82);
-  border-radius: 50%;
-  object-fit: contain;
-  background: #fff;
-}
-
-.comunicados-modal__banner p {
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.4rem;
-}
-
-.comunicados-modal__banner span {
-  margin-top: 0.3rem;
-  color: #d8f0e4;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.comunicados-modal__body {
-  padding: clamp(1.4rem, 5vw, 2.25rem);
-}
-
-.comunicados-modal__eyebrow {
-  margin: 0 0 0.5rem;
-  color: var(--comunicados-green);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.comunicados-modal h2 {
-  margin: 0;
-  color: var(--comunicados-blue);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.45rem, 4vw, 2rem);
-  font-weight: 500;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-.comunicados-modal__date,
-.comunicados-modal__intro {
-  color: #526579;
-  line-height: 1.6;
-}
-
-.comunicados-modal__date {
-  margin: 0.7rem 0 0;
-  font-size: 0.84rem;
-}
-
-.comunicados-modal__intro {
-  margin: 1rem 0 1.3rem;
-}
-
-.comunicados-modal__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.comunicados-modal__actions a,
-.comunicados-modal__actions button {
-  display: inline-flex;
-  min-height: 2.8rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--comunicados-blue);
-  border-radius: 7px;
-  color: var(--comunicados-blue);
-  background: #fff;
-  font: inherit;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.comunicados-modal__actions a {
-  color: #fff;
-  background: var(--comunicados-blue);
-}
-
-@keyframes comunicados-modal-in {
-  from { opacity: 0; transform: translateY(10px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @media (max-width: 760px) {
   .comunicados-grid {
     grid-template-columns: 1fr;
-  }
-
-  .comunicados-modal__actions > * {
-    width: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .comunicados-modal {
-    animation: none;
   }
 }
 </style>

@@ -213,10 +213,14 @@
         </div>
       </article>
     </section>
+
+    <ComunicadoDestacado v-if="$route.path === '/'" />
   </div>
 </template>
 
 <script>
+import ComunicadoDestacado from "../components/ComunicadoDestacado.vue";
+
 const quickLinks = [
   { label: "El Colegio", to: "/colegio", icon: "icon-office" },
   { label: "Áreas del Saber", to: "/areas", icon: "icon-books" },
@@ -240,6 +244,9 @@ const videos = [
 
 export default {
   name: "Home",
+  components: {
+    ComunicadoDestacado
+  },
   data() {
     return {
       quickLinks,
