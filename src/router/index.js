@@ -1,8 +1,5 @@
-import Vue from "vue";
-import VueRouter from "vue-router";
+import { createRouter, createWebHistory } from "vue-router";
 import Home from "../views/Home.vue";
-
-Vue.use(VueRouter);
 
 const routes = [
   {
@@ -13,7 +10,7 @@ const routes = [
   {
     path: "/secciones/:id",
     name: "Home2",
-    component: () => import("../views/Home.vue")
+    component: Home
   },
   {
     path: "/colegio",
@@ -41,8 +38,21 @@ const routes = [
     meta: { title: "sedes", requiresAuth: false },
     component: () => import("../views/Sedes.vue")
   },
-
-
+  {
+    path: "/nadmisiones",
+    name: "nadmisiones",
+    component: () => import("../views/Nadmisiones.vue")
+  },
+  {
+    path: "/rectoria",
+    name: "rectoria",
+    component: () => import("../views/Rectoria.vue")
+  },
+  {
+    path: "/contactos",
+    name: "contactos",
+    component: () => import("../views/Contactos.vue")
+  },
   {
     path: "/plataformas",
     name: "plataformas",
@@ -62,9 +72,8 @@ const routes = [
 
 ];
 
-const router = new VueRouter({
-  mode: "history",
-  base: process.env.BASE_URL,
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes
 });
 

@@ -98,7 +98,7 @@ export default {
   },
   methods: {
     baseUrl() {
-			return process.env.BASE_URL;
+			return import.meta.env.BASE_URL;
 		},
 
     nuevaruta(ruta) {

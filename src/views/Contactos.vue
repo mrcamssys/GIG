@@ -1,8 +1,8 @@
 <template>
-  <div>
+  <section class="site-generic-page">
     <h1>Bienvenido al sistema de pre-registro</h1>
     <tabsadmin></tabsadmin>
-  </div>
+  </section>
 </template>
 
 <script>

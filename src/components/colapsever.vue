@@ -27,9 +27,9 @@
               <template
                 img-blank
                 v-for="(datax, id) in informacion"
-                v-bind="id"
+                :key="id"
               >
-                <b-carousel-slide :img-src="datax.urlimg" :key="id">
+                <b-carousel-slide :img-src="datax.urlimg">
                   <!-- <div v-html="datax.html"></div> -->
                   <!-- <b-img :src="datax.urlimg" fluid alt="Fluid image"></b-img> -->
                   <!-- <b-button :href="'/blockinstitucional/'+datax.separador" size="sm" block variant="success" v-html="">  </b-button> -->

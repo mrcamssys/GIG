@@ -1,97 +1,111 @@
 <template>
-<div>
-  <div class="bodycap"></div>
-  <b-container fluid>
-    <b-row>
-        <b-col md="2">
-          <b-list-group>
-              <template  >
-                <b-list-group-item v-for="contenido of vinculos" :key="contenido.id">
-                  <router-link :to="contenido.rura" style="color:#000000;">{{contenido.nombre}}</router-link>
-                </b-list-group-item>
-              </template>
-          </b-list-group>      
-        </b-col>
-        
-        <b-col md="10">
-          <historia v-if="$route.params.id==2"/>
-          <misionvision v-else-if="$route.params.id==1"/>
-          <gobierno v-else-if="$route.params.id==4"/>
-          <calidad v-else-if="$route.params.id==5"/>
-          <valores v-else-if="$route.params.id==3"/>
-        <index v-else/>
+  <main class="institutional-page">
+    <header class="college-hero">
+      <div class="college-hero__content">
+        <p class="college-eyebrow">Gimnasio Integral Guatiquía <span>·</span> El colegio</p>
+        <h1>Formación integral para transformar nuestro entorno.</h1>
+        <p class="college-hero__intro">
+          Un proyecto educativo centrado en las personas, la convivencia y la
+          construcción de una comunidad solidaria.
+        </p>
+        <div class="college-hero__meta">
+          <span>Ciudad Bolívar, Bogotá</span>
+          <span>Educación · Comunidad · Proyecto de vida</span>
+        </div>
+      </div>
+      <div class="college-hero__seal" aria-hidden="true">GIG</div>
+    </header>
 
-        </b-col>
+    <div class="college-layout">
+      <nav class="college-navigation" aria-label="Información del colegio">
+        <p class="college-navigation__label">Conoce el colegio</p>
+        <RouterLink
+          v-for="section in sections"
+          :key="section.id"
+          :to="section.path"
+          class="college-navigation__link"
+          :aria-current="currentSection === section.id ? 'page' : null"
+        >
+          <span>{{ section.number }}</span>
+          {{ section.title }}
+        </RouterLink>
+        <a class="college-navigation__contact" href="mailto:soporteadministrativo@gimnasioguatiquia.edu.co">
+          ¿Tienes una consulta?
+          <strong>Escríbenos <span aria-hidden="true">↗</span></strong>
+        </a>
+      </nav>
 
-      </b-row>
-  </b-container>
-</div>
+      <div class="college-content">
+        <div class="college-breadcrumb" aria-label="Ruta de navegación">
+          <RouterLink to="/">Inicio</RouterLink>
+          <span aria-hidden="true">/</span>
+          <span>El colegio</span>
+          <template v-if="currentTitle">
+            <span aria-hidden="true">/</span>
+            <span>{{ currentTitle }}</span>
+          </template>
+        </div>
+
+        <Historia v-if="currentSection === '2'" />
+        <MisionVision v-else-if="currentSection === '1'" />
+        <Gobierno v-else-if="currentSection === '4'" />
+        <Calidad v-else-if="currentSection === '5'" />
+        <Valores v-else-if="currentSection === '3'" />
+        <Rectoria v-else-if="currentSection === '6'" />
+        <PlanEstudios v-else-if="currentSection === '7'" />
+        <Simbolos v-else-if="currentSection === '8'" />
+        <Index v-else />
+      </div>
+    </div>
+  </main>
 </template>
 
 <script>
-import historia from './colegio/Historia.vue'
-import misionvision from './colegio/mision_vision.vue'
-import valores from './colegio/valores.vue'
-import gobierno from './colegio/gobierno.vue'
-import calidad from './colegio/calidad.vue'
-import index from './colegio/index.vue'
+import Historia from "./colegio/Historia.vue";
+import MisionVision from "./colegio/mision_vision.vue";
+import Valores from "./colegio/valores.vue";
+import Gobierno from "./colegio/gobierno.vue";
+import Calidad from "./colegio/calidad.vue";
+import Rectoria from "./colegio/rectoria.vue";
+import PlanEstudios from "./colegio/plan_estudios.vue";
+import Simbolos from "./colegio/simbolos.vue";
+import Index from "./colegio/index.vue";
+import "./colegio/institutional.css";
+
+const sections = [
+  { id: "1", number: "01", title: "Misión y visión", path: "/colegio/1" },
+  { id: "2", number: "02", title: "Nuestra historia", path: "/colegio/2" },
+  { id: "3", number: "03", title: "Valores", path: "/colegio/3" },
+  { id: "4", number: "04", title: "Gobierno escolar", path: "/colegio/4" },
+  { id: "5", number: "05", title: "Calidad educativa", path: "/colegio/5" },
+  { id: "6", number: "06", title: "Rectoría", path: "/colegio/6" },
+  { id: "7", number: "07", title: "Plan de estudios", path: "/colegio/7" },
+  { id: "8", number: "08", title: "Símbolos e himno", path: "/colegio/8" }
+];
+
 export default {
-  components:{
-    historia,
-    index,
-    misionvision,
-    valores,
-    gobierno,
-    calidad
+  name: "ColegioView",
+  components: {
+    Historia,
+    MisionVision,
+    Valores,
+    Gobierno,
+    Calidad,
+    Rectoria,
+    PlanEstudios,
+    Simbolos,
+    Index
   },
-  data(){
-    return{
-      vinculos:[
-        {
-          id:1,
-          nombre:"Modelo (Objetivo, Misión, Visión)",
-          rura:"/colegio/1"
-        },{
-          id:2,
-          nombre:"Historia Institucional",
-          rura:"/colegio/2"
-        },{
-          id:3,
-          nombre:"Valores Institucionales",
-          rura:"/colegio/3"
-        },
-        {
-          id:4,
-           nombre:"Gobierno Escolar",
-           rura:"/colegio/4"
-        },
-        {
-           id:5,
-           nombre:"Politicas de Calidad",
-           rura:"/colegio/5"
-        },
-      ]
+  data() {
+    return { sections };
+  },
+  computed: {
+    currentSection() {
+      return String(this.$route.params.id || "0");
+    },
+    currentTitle() {
+      return sections.find(section => section.id === this.currentSection)?.title || "";
     }
   }
-}
+};
 </script>
-
-<style lang="css" scoped>
-
-.fondocolegio{
-  background-color: #F7F9F9;
-  width: 100%;
-  height: 100%;
-}
-.bodycap{
-  position:fixed;
-  z-index: -100;
-  width: 100%;
-  height: 100%;
-  background-image: url("../../public/fondos/background.jpg");
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  left: 0px;
-  top: 0px;
-}
-</style>

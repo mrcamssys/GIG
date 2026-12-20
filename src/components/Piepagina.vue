@@ -1,26 +1,27 @@
 <template>
-  <mdb-footer class="page-footer font-small ">
-    
-    <mdb-container class="text-left" style="">
-        <div class="iconoscontenido"></div>
-        <mdb-row>
-          <mdb-col md="12">
-            <div>
-              <template v-for="(imgs, id) in imgiconos" >
-               <a :key="id"  :href="imgrutas[id]" target="_blank">
-                <b-img class="iconos"  rounded="0" :src="imgs" ></b-img>
-               </a>
-              </template>
-               <a href="https://www.educacionbogota.edu.co/portal_institucional/servicio-ciudadania2" target="_blank">
-                <b-img height="90px"  class="iconos" rounded="0" src="
-		https://www.educacionbogota.edu.co/portal_institucional/themes/sed_govimentum8/images/LOGO-SED-2-.png" ></b-img>
-               </a>
-            </div>
-          </mdb-col>
-        </mdb-row>
-      </mdb-container>
+  <footer class="page-footer site-footer font-small">
 
-<div class="text-white" style="background-color: rgba(0, 0, 0, 0.9);">
+    <div class="site-footer__resources">
+      <div class="container text-left">
+        <div class="row justify-content-center">
+          <div class="col-md-12 d-flex flex-wrap align-items-center justify-content-center gap-3">
+            <a
+              v-for="resource in resources"
+              :key="resource.label"
+              class="site-footer__resource-link"
+              :href="resource.href"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ resource.label }}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div class="site-footer__main text-white">
   <!-- Grid container -->
   <div class="container">
 
@@ -32,7 +33,7 @@
         <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
           <!-- <h5 class="text-uppercase">Links</h5> -->
 
-          <h3><b-icon icon="base" font-scale="1"></b-icon> Contacto:</h3>
+          <h3><span class="icon icon-phone" aria-hidden="true"></span> Contacto:</h3>
           - Fijo : (601)7151827 <br>
           - Movil : 3192098659 <hr>
           <h5>Direcciones :</h5>
@@ -41,13 +42,13 @@
             <li>* Sede B. Calle 59 A sur No. 46 – 27. </li>
             <li>* Sede C. Carrera 47 No 59 A – 18 sur.</li>
           </ul>
-          
+
         </div>
         <!--Grid column-->
 
         <!--Grid column-->
         <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
-          <h3><b-icon icon="e942" font-scale="1"></b-icon> Servicios:</h3>
+          <h3><span class="icon icon-books" aria-hidden="true"></span> Servicios:</h3>
 La institución presta unos servicios extracurriculares aprovechando el tiempo libre de los estudiantes como lo son:
           <ul class="list-unstyled mb-0">
             <li> * Artes (música).</li>
@@ -60,7 +61,7 @@ La institución presta unos servicios extracurriculares aprovechando el tiempo l
 
         <!--Grid column-->
         <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
-          <h3><b-icon icon="e942" font-scale="1"></b-icon>Bienestar Institucional: </h3>
+          <h3><span class="icon icon-heart" aria-hidden="true"></span> Bienestar Institucional: </h3>
 
 Pensando en el bienestar de toda la comunidad, nuestra institución presta los servicios de :
 
@@ -91,7 +92,7 @@ Pensando en el bienestar de toda la comunidad, nuestra institución presta los s
   <!-- Grid container -->
 
   <!-- Copyright -->
-  <div class="p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+  <div class="site-footer__bottom p-3">
     <div class="container">
       <section class="">
         <div class="row">
@@ -103,16 +104,16 @@ Pensando en el bienestar de toda la comunidad, nuestra institución presta los s
             </small>
           </div>
 
-          <div class="col-lg-4 col-md-6 mb-4 mb-md-0"> 
+          <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
             <small>
               <b>© Copyright: Gimnasio Integral Guatiquia 2022.</b><br>
               Desarrollo: Lic. Carlos A. Moreno S. <br>
-              informacion: <a href="https://www.linkedin.com/in/carlos-arturo-moreno-susatama-36069955" target="__blank">Linkedin Contacto</a>
+              informacion: <a href="https://www.linkedin.com/in/carlos-arturo-moreno-susatama-36069955" target="_blank" rel="noopener noreferrer">Linkedin Contacto</a>
             </small>
           </div>
-          
+
           <div class="contenedor-imagenes col-lg-4 col-md-6 mb-4 mb-md-0">
-            <img  :src="baseUrl()+'logos/loder.png'" class="logo" style="width: 90px;"/> 
+            <img  :src="baseUrl()+'logos/loder.png'" class="logo" style="width: 90px;"/>
             <img :src="baseUrl()+'logos/minedu.png'" />
           </div>
         </div>
@@ -123,114 +124,56 @@ Pensando en el bienestar de toda la comunidad, nuestra institución presta los s
 </div>
 <!-- Footer -->
 
-  </mdb-footer>
+  </footer>
 </template>
 
 <script>
-import { mdbFooter, mdbContainer, mdbRow, mdbCol } from "mdbvue";
 export default {
   name: "FooterPage",
   data(){
     return{
-      rutas:{},
-      imgiconos:[
-        'https://phet.colorado.edu/images/phet-social-media-logo.png',
-        'https://www.tinkercad.com/img/favicon.ico',
-        "https://www.biblored.gov.co/sites/default/files/Logo-BibloRed.png",
-	"https://www.fesacol.org/wp-content/uploads/2022/03/Mintic-Logo-300x300.png"
-        ],
-      imgrutas:[
-        'https://phet.colorado.edu/es/simulations/browse',
-        'https://www.tinkercad.com/',
-        'https://www.biblored.gov.co/BibloRed-en-mi-Casa',
-        'https://www.mintic.gov.co/portal/inicio/Atencion-al-Publico/Informacion-para/Sector-Academico/',
-        ]
+      resources: [
+        {
+          label: "PhET",
+          href: "https://phet.colorado.edu/es/simulations/browse"
+        },
+        {
+          label: "Tinkercad",
+          href: "https://www.tinkercad.com/"
+        },
+        {
+          label: "BibloRed",
+          href: "https://www.biblored.gov.co/BibloRed-en-mi-Casa"
+        },
+        {
+          label: "MinTIC",
+          href: "https://www.mintic.gov.co/portal/inicio/Atencion-al-Publico/Informacion-para/Sector-Academico/"
+        },
+        {
+          label: "Secretaría de Educación",
+          href: "https://www.educacionbogota.edu.co/portal_institucional/servicio-ciudadania2"
+        }
+      ]
     }
-  },
-  components: {
-    mdbFooter,
-    mdbContainer,
-    mdbRow,
-    mdbCol
   },
   methods: {
     baseUrl() {
-			return process.env.BASE_URL;
-		},
-
-    nuevaruta(ruta) {
-      window.open(ruta, "_blank");
-    }
+			return import.meta.env.BASE_URL;
+		}
   }
-  
+
 };
 </script>
 
 <style scoped>
-/* .divfondo{
-  background-image: url('https://i.pinimg.com/originals/ce/10/5f/ce105fda85be60e90b3fec3a1a43b799.jpg') !important;
-  background-repeat: no-repeat;
-  background-size: 100% auto;
-}
-.loder {
-  width: 80px;
-}
-.stylish {
-  background-color: rgb(45, 45, 46) !important;
-  color: darkgray;
-}
-.data1 {
-  background-color: rgb(26, 26, 27) !important;
-  color: darkgray;
-} */
-
-.iconos{
-  padding: 15px;
-  height: 80px;
-  filter: grayscale(95%);
-}
-.iconos:hover{
-  padding: 15px;
-  height: 100px;
-  filter: grayscale(0%);
-}
-
-
-.page-footer{
-    position: absolute;
-    margin-bottom: 0;
-    width:100% !important;
-    background-color:rgb(221, 221, 221) !important;
-    z-index: -15 !important;
-}
-
-.contenedor-imagenes {
-  display: flex;
+.page-footer {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  margin-bottom: 0;
 }
 
 .contenedor-imagenes img:first-child {
   margin-right: 10px;
 }
-
-/* @media (max-width: 990px), handheld and (orientation: landscape){  
-  .divfondo{
-    background-image: url('https://i.pinimg.com/originals/ce/10/5f/ce105fda85be60e90b3fec3a1a43b799.jpg') !important;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-  }
-}
-
-
-@media (max-width: 770px) {  
-  .iconoscontenido{
-    left: 0%;
-    z-index: -5; 
-    width:100%;
-    height: 100%;
-    background-color: #fff; 
-    opacity: 1;
-  }
-  
-} */
-
 </style>

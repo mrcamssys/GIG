@@ -14,8 +14,8 @@
         <!-- <b-carousel-slide img-src="http://gimnasioguatiquia.42web.io/wp-content/uploads/2022/03/base1.jpg"></b-carousel-slide>
         <b-carousel-slide img-src="http://gimnasioguatiquia.42web.io/wp-content/uploads/2022/03/base2.jpg"></b-carousel-slide>
         <b-carousel-slide img-src="http://gimnasioguatiquia.42web.io/wp-content/uploads/2022/03/base3.jpg"></b-carousel-slide> -->
-        <template v-for="(data,id) in rutas" v-bind="id">
-        <b-carousel-slide :key="id" :img-src="data.guid.rendered"></b-carousel-slide>
+        <template v-for="(data,id) in rutas" :key="id">
+        <b-carousel-slide :img-src="data.guid.rendered"></b-carousel-slide>
         </template>
 
       </b-carousel>

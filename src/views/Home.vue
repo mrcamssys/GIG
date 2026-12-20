@@ -1,186 +1,200 @@
 <template>
-  <!-- <Carrucel/> -->
-  <div>
-
-<div>
-    <b-modal ref="my-modal" hide-footer title="Admisiones y Registro">
-      <div class="d-block text-center">
-       	<img :src="baseUrl()+'logos/admin.png'" class="img-fluid" alt="Admisiones">
-        <!--<img :src="baseUrl()+'logos/valorweb.png'" class="img-fluid" alt="califica la web">-->
+  <div class="home-view">
+    <section class="home-hero" aria-labelledby="home-title">
+      <img
+        class="home-hero__photo"
+        :src="baseUrl() + 'fondos/pagina_principal.png'"
+        alt=""
+        aria-hidden="true"
+      >
+      <div class="home-hero__shade"></div>
+      <div class="home-hero__content">
+        <p class="home-eyebrow">Comunidad educativa · Ciudad Bolívar, Bogotá</p>
+        <h1 id="home-title">Formación integral para transformar nuestro entorno.</h1>
+        <p class="home-hero__intro">
+          Un proyecto educativo centrado en las personas, la convivencia y la
+          construcción de una comunidad solidaria.
+        </p>
+        <div class="home-hero__actions">
+          <RouterLink class="home-button home-button--primary" to="/colegio">
+            Conoce el colegio
+          </RouterLink>
+          <RouterLink class="home-button home-button--outline" to="/nadmisiones">
+            Información de admisiones
+          </RouterLink>
+        </div>
       </div>
-      <b-button class="mt-2" variant="outline-success" block @click="openWhat">Mas Informacion</b-button>
-      <b-button class="mt-3" variant="outline-danger" block @click="hideModal">Salir</b-button>
-      
-    </b-modal>
-</div>
-  
-    <div class="bodycap"></div>
-    <!-- <imgfondo v-if="ancho>=880" /> -->
-    <!-- <div class="fondo2" v-else></div> -->
-      <b-row>
-        <b-col md="3">
-              <colapsever /> 
-             <!-- <colapsever />   -->
-        </b-col>
-        <b-col md="6"><div ref="altofondo" class="data"></div> </b-col>
-        <b-col md="3">
-          <!-- <div>
+      <span class="home-hero__signature" aria-hidden="true">GIG</span>
+    </section>
 
-            <div class="dataport">      
-            <b-card img-src=""  img-alt="Card image" img-top>     
-                <b-card-header header-tag="header" class="p-1" role="tab" end>
-                  <b-button block v-b-toggle.accordion-2 variant="success"><b-icon icon="inbox-fill"></b-icon>
-                  Videos Institucuonales</b-button>
-                </b-card-header>    
-              <b-card-text>
-            
-                < !-- <iframe width="100%"  src="https://www.youtube.com/list=UUA-uViVcw5eRX70yLo1EgUw" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -- >
-                <iframe src="https://www.youtube.com/embed/videoseries?list=UUA-uViVcw5eRX70yLo1EgUw" width="100%" height="65%" frameborder="0" allow="autoplay"></iframe>
-                 El colegio Gimnasio Integral Guatiquia ofrece a la comunidad una
-                educación solida basada en principios y valores éticos, morales
-                y culturales.
-              </b-card-text>
-            </b-card>
-            </div>
-            <br /><br /><br /><br />
+    <section class="home-directory" aria-labelledby="home-directory-title">
+      <div class="home-section-heading">
+        <p class="home-eyebrow">Explora el colegio</p>
+        <h2 id="home-directory-title">Encuentra lo que necesitas.</h2>
+      </div>
+      <div class="home-link-grid">
+        <RouterLink
+          v-for="(link, index) in quickLinks"
+          :key="link.to"
+          class="home-link-card"
+          :to="link.to"
+        >
+          <span class="home-link-card__number">{{ String(index + 1).padStart(2, "0") }}</span>
+          <span
+            class="home-link-card__icon"
+            :class="link.icon"
+            aria-hidden="true"
+          ></span>
+          <span class="home-link-card__title">{{ link.label }}</span>
+          <span class="home-link-card__arrow" aria-hidden="true">↗</span>
+        </RouterLink>
+      </div>
+      <article class="home-video" aria-labelledby="home-video-title">
+        <div class="home-video__content">
+          <p class="home-eyebrow">Videos institucionales</p>
+          <h3 id="home-video-title">{{ selectedVideo.title }}</h3>
+          <p>
+            Selecciona un video de la lista para reproducirlo. La colección reúne
+            actividades y contenidos publicados en el canal del colegio.
+          </p>
+          <a
+            class="home-text-link"
+            :href="`https://www.youtube.com/watch?v=${selectedVideo.id}`"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver video en YouTube <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="home-video__media">
+          <div class="home-video__embed">
+            <iframe
+              :key="selectedVideo.id"
+              :src="`https://www.youtube.com/embed/${selectedVideo.id}?rel=0`"
+              :title="selectedVideo.title"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="home-video__playlist" role="group" aria-label="Lista de videos institucionales">
+            <button
+              v-for="(video, index) in videos"
+              :key="video.id"
+              class="home-video__playlist-item"
+              :class="{ 'is-selected': video.id === selectedVideoId }"
+              type="button"
+              :aria-pressed="video.id === selectedVideoId"
+              @click="selectedVideoId = video.id"
+            >
+              <span class="home-video__playlist-number">{{ String(index + 1).padStart(2, "0") }}</span>
+              <span>{{ video.title }}</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
 
-          </div> -->
-        </b-col>
-      </b-row>
-      <!-- <div class="nombres" font-scale="8"><p><strong>Presentacion estudiantes grado segundo 2018</strong><br>Estudiantes Gimnasio Integral</p></div> -->
+    <section class="home-facebook" aria-labelledby="home-facebook-title">
+      <div class="home-facebook__layout">
+        <div class="home-facebook__content">
+          <p class="home-eyebrow">Galería en Facebook</p>
+          <h2 id="home-facebook-title">Proyectos y momentos de nuestra comunidad.</h2>
+          <p>
+            Mira esta publicación oficial con fotografías de la sustentación
+            de proyectos de programación. Las imágenes permanecen alojadas en Facebook.
+          </p>
+          <a
+            class="home-text-link"
+            href="https://www.facebook.com/gimnasioguatiquia.edu.co/photos"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver más fotos en Facebook <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="home-facebook__embed">
+          <iframe
+            title="Publicación de Facebook sobre la sustentación de proyectos"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fgimnasioguatiquia.edu.co%2Fposts%2Fpfbid0Sx3NZhBoPfSaxQNjqmxqbxNFMAt5cNrESThcxww3QrGMLujCCGPTmNzvKDBaT2M7l&show_text=true&width=500"
+            width="500"
+            height="760"
+            loading="lazy"
+            scrolling="no"
+            frameborder="0"
+            allow="encrypted-media"
+          ></iframe>
+        </div>
+      </div>
+    </section>
 
+    <section class="home-community" aria-label="Admisiones">
+      <article class="home-community__admissions">
+        <p class="home-eyebrow">Admisiones</p>
+        <h2>Inicia una nueva etapa con nosotros.</h2>
+        <p>
+          Consulta el proceso de inscripción o comunícate con el colegio para
+          recibir orientación.
+        </p>
+        <div class="home-community__actions">
+          <RouterLink class="home-text-link" to="/nadmisiones">
+            Ver proceso de admisiones <span aria-hidden="true">→</span>
+          </RouterLink>
+          <a
+            class="home-text-link"
+            href="https://api.whatsapp.com/send?phone=573192098659&app=facebook&entry_point=page_cta&fbclid=IwAR3_JrkhZ3_PrRMcdBkXuKZ4cWh1PKDE2LEnfVQj82pzyS0C6oRpdlU0rIU"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Escríbenos por WhatsApp <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    </section>
   </div>
 </template>
 
 <script>
-// import Colapsever from '../components/colapsever.vue';
-import Colapsever from '../components/informacion_pincipal.vue';
+const quickLinks = [
+  { label: "El Colegio", to: "/colegio", icon: "icon-office" },
+  { label: "Áreas del Saber", to: "/areas", icon: "icon-books" },
+  { label: "Orientación y Psicología", to: "/escolares", icon: "icon-lifebuoy" },
+  { label: "Sedes", to: "/sedes", icon: "icon-location2" },
+  { label: "Admisiones", to: "/nadmisiones", icon: "icon-file-text" },
+  { label: "Rectoría", to: "/rectoria", icon: "icon-user-tie" },
+  { label: "Capacitaciones", to: "/plataformas", icon: "icon-display" },
+  { label: "Block Institucional", to: "/blockinstitucional", icon: "icon-blog" }
+];
 
-import { BModal } from 'bootstrap-vue'
-import { ModalPlugin } from 'bootstrap-vue'
-
-
-
-// import Imgfondo from "../components/Imgfondo.vue";
-//import Carrucel from '../components/Carrucel.vue';
-//import Carrucel from './components/Carrucel.vue';
-// @ is an alias to /src
-//import HelloWorld from "@/components/HelloWorld.vue";
+const videos = [
+  { id: "CYmHSfC73Bg", title: "Festival una Travesía por Colombia, parte 1" },
+  { id: "xLz5i6re9Xg", title: "Festival una Travesía por Colombia, parte 2" },
+  { id: "SYDWEPn4gyM", title: "Festival de Danza 2025, parte 3" },
+  { id: "eVxDUGTOOOw", title: "Festival de Danza 2025, parte 4" },
+  { id: "QDQN4JFzPas", title: "Bienvenidos al evento de Danza Institucional 2026" },
+  { id: "moFh9-bA_cE", title: "Izada de bandera, Fiestas Patrias" },
+  { id: "XcuEDLuzWWs", title: "Explicación de la plataforma Sistema Saberes" }
+];
 
 export default {
   name: "Home",
-  components: {
-    //  Carrucel,
-    // Imgfondo,
-    Colapsever,
-    ModalPlugin,
-    BModal
+  data() {
+    return {
+      quickLinks,
+      videos,
+      selectedVideoId: videos[0].id
+    };
   },
-  data(){
-    return{
-      altopage:null,
-      ancho:null,
+  computed: {
+    selectedVideo() {
+      return this.videos.find((video) => video.id === this.selectedVideoId);
     }
   },
-  
-  created(){
-    console.clear();
-    this.imagenportada();
-    this.ancho=parseInt(document.documentElement.scrollWidth);
-    let altopag=parseInt(document.documentElement.scrollHeight);
-    // let altoimagenes=this.$refs.carrucelfondo.scrollHeight;
-    if(this.ancho>=1220) this.altopage=altopag;
-    if(this.ancho<1220 && this.ancho>=850) this.altopage=10;
-    // if(this.ancho>=990) this.altopage=document.documentElement.scrollHeight-610;
-    else this.altopage=0;
-    this.$refs.altofondo.style.height = this.altopage+"px";
-    console.warn("alto pagina",this.altopage);
-    console.warn("ancho pagina",this.ancho);
-    // console.warn("alto carrucel",altoimagenes);
- 
-  },
-    mounted() {
-      this.showModal();
-    },
-    
-    
-  methods:{
-    async imagenportada(){
-      try{  
-        const data = await fetch('http://gimnasioguatiquia.42web.io/wp-json/wp/v2/media/?order=desc&search=%22imgportada_%22');
-        this.rutas=await data.json();
-        console.warn("rutas",this.rutas);
-      }catch(e){
-        console.warn("Error",e)
-      };
-    },
-    
-    openWhat(){
-    //https://forms.gle/wu9hACq4uX6fX3Cd7
-    //window.open('https://forms.gle/wu9hACq4uX6fX3Cd7', '_blank')
-   	 window.open('https://api.whatsapp.com/send?phone=573192098659&app=facebook&entry_point=page_cta&fbclid=IwAR3_JrkhZ3_PrRMcdBkXuKZ4cWh1PKDE2LEnfVQj82pzyS0C6oRpdlU0rIU ', '_blank')
-    },
-    
+  methods: {
     baseUrl() {
-	return process.env.BASE_URL;
-	},
-    
-    showModal() {
-       this.$refs['my-modal'].show()
-    },
-    
-    hideModal() {
-      this.$refs['my-modal'].hide()
-    },
-      
-      
-
+      return import.meta.env.BASE_URL;
+    }
   }
-  
 };
 </script>
-<style scoped>
-.data{
-  position: relative;
-  height: 700px;
-}
-
-.fondo2 {
-  position: fixed;
-  background-image: url("/fondos/fondo.jpeg");
-  background-size: auto 100%;
-  background-repeat: no-repeat;
-  width: 100%;
-  height: 100%;
-  left: 0px;
-  top: 0px;
-  z-index: -100;
-}
-
-@media (max-width: 990px), handheld and (orientation: landscape){  
-.data{
-  position: relative;
-  height: 0px;
-}
-}
-
-.bodycap{
-  position:fixed;
-  z-index: -100;
-  width: 100%;
-  height: 100%;
-  background-image: url("../../public/fondos/pagina_principal.png");
-  background-repeat: no-repeat;
-  /* background-size: auto auto; */
-  background-size:cover;
-  left: 0px;
-  top: 0px;
-}
-
-
-/* .dataport{
-  width: 495px !important; 
-  height: 205px !important;
-  right: 0px !important;
-}  */
-</style>

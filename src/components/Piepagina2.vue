@@ -1,29 +1,27 @@
 <template>
 <div>
-  <mdb-footer class="page-footer font-small pt-4 mt-4 ">
-      <mdb-container class="text-left" style="">
+  <footer class="page-footer font-small pt-4 mt-4 ">
+      <div class="container text-left">
         <div class="iconoscontenido"></div>
-        <mdb-row>
-          <mdb-col md="12">
+        <div class="row">
+          <div class="col-md-12">
             <div>
-              <template v-for="(imgs, id) in imgiconos" >
-               <a :key="id"  :href="imgrutas[id]" target="_blank">
+               <a v-for="(imgs, id) in imgiconos" :key="id" :href="imgrutas[id]" target="_blank" rel="noopener noreferrer">
                 <b-img class="iconos"  rounded="0" :src="imgs" ></b-img>
                </a>
-              </template>
                <a href="https://www.educacionbogota.edu.co/portal_institucional/servicio-ciudadania2" target="_blank">
                 <b-img height="90px"  class="iconos" rounded="0" src="https://www.culturarecreacionydeporte.gov.co/sites/default/files/adjuntos_paginas_2014/logo_bogota_png_byn_rojo-01.png" ></b-img>
                </a>
             </div>
-          </mdb-col>
-        </mdb-row>
-      </mdb-container>
+          </div>
+        </div>
+      </div>
       
     <div class="stylish">
       <div class="divfondo">
-      <mdb-container class="text-left">
-        <mdb-row>
-          <mdb-col md="4">
+      <div class="container text-left">
+        <div class="row">
+          <div class="col-md-4">
             <p><hr>
               <b-icon icon="geo-alt-fill"></b-icon>
               Cll 59A Sur N° 45d-02/08<br />
@@ -32,8 +30,8 @@
               <b-icon icon="clock"></b-icon>
               Lunes a Viernes 6:30AM a 2:00PM<br>
             </p>
-          </mdb-col>
-          <mdb-col md="4">
+          </div>
+          <div class="col-md-4">
             <p>
               <hr>
               <b>Comunicacion Secretaria:</b><br>
@@ -42,8 +40,8 @@
               <br>
             </p>
             
-          </mdb-col>
-          <mdb-col md="4"><br>
+          </div>
+          <div class="col-md-4"><br>
             <p>
               <div style="display:inline; text-align: left;">
               <img height="60px" style="filter: grayscale(100%); display:inline; text-align: left; padding: 4px;" :src="baseUrl()+'logos/loder.png'" />
@@ -53,24 +51,23 @@
 
               </div>
             </p>
-          </mdb-col>
-        </mdb-row>
-      </mdb-container>
+          </div>
+        </div>
+      </div>
 
       <hr />
       <div class="footer-copyright text-center py-3 data1">
-        <mdb-container fluid>
+        <div class="container-fluid">
           &copy; 2021 Copyright: Colegio Gimnasio Integral Guatiquia.
           Desarrollo: Lic. Carlos A. Moreno S.
-        </mdb-container></div>
+        </div></div>
       </div>
     </div> 
-  </mdb-footer>
+  </footer>
 </div>
 </template>
 
 <script>
-import { mdbFooter, mdbContainer, mdbRow, mdbCol } from "mdbvue";
 export default {
   name: "FooterPage",
   data(){
@@ -90,15 +87,9 @@ export default {
         ]
     }
   },
-  components: {
-    mdbFooter,
-    mdbContainer,
-    mdbRow,
-    mdbCol
-  },
   methods: {
     baseUrl() {
-			return process.env.BASE_URL;
+			return import.meta.env.BASE_URL;
 		},
 
     nuevaruta(ruta) {

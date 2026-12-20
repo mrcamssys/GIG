@@ -1,223 +1,140 @@
 <template>
-  <div>
-    <b-navbar class="menucabeza" toggleable="lg" variant="light">
-      <b-navbar-brand  href="#" to="/">
-        <div class="logo"></div>
-        <div class="dlogo">
-        <img :src="baseUrl()+'logos/logo.png'" class="logo" /> 
+  <header class="site-header">
+    <div class="site-header__topline">
+      <div class="site-container site-header__topline-inner">
+        <span>Institución educativa <span aria-hidden="true">·</span> Ciudad Bolívar, Bogotá</span>
+        <div class="site-header__toplinks">
+          <RouterLink to="/nadmisiones">Admisiones</RouterLink>
         </div>
-      </b-navbar-brand>
-      <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
-      <b-collapse id="nav-collapse" is-nav>
-        <b-navbar-nav>
-          <b-nav-item
-            v-for="(item, id) in menuprincipal.menom"
-            :key="id"
-            font-scale="6"
-            :to="menuprincipal.menruta[id]"
+      </div>
+    </div>
+
+    <div class="site-container site-header__brand-row">
+      <RouterLink class="site-brand" to="/" aria-label="Gimnasio Integral Guatiquía, inicio" @click="closeMenu">
+        <span class="site-brand__mark" aria-hidden="true">
+          <img
+            class="site-brand__logo"
+            :src="baseUrl() + 'logos/logo.png'"
+            alt=""
           >
-            {{ item }}
-          </b-nav-item>
-          
-          
-          <b-nav-item font-scale="6" href="/blockinstitucional">Block Institucional</b-nav-item>
-          
-          <!-- <b-nav-item font-scale="6" href="http://gimnasioguatiquia.42web.io/wp-admin/" target="__blank">Herramientas</b-nav-item> -->
-          <b-nav-item font-scale="6" href="https://login.microsoftonline.com/common/oauth2/authorize?client_id=00000002-0000-0ff1-ce00-000000000000&redirect_uri=https%3a%2f%2foutlook.office.com%2fowa%2f&resource=00000002-0000-0ff1-ce00-000000000000&response_mode=form_post&response_type=code+id_token&scope=openid&msafed=0&client-request-id=64be7ed2-0ce8-4fbc-a100-b7f0e3a939df&protectedtoken=true&domain_hint=gimnasioguatiquia.edu.co&nonce=637082168660821517.b621fb21-6bc1-48ec-a4fd-aa2e0d94e45b&state=FYvJDYAgEABBW7ANjkVYsJwFlsSEyMMY2xcfM_MaKYRYJ8tE2ikRcY82OcCE-DdA1BkdtOxAYS6gfOKiyLeqiBzbenj2Icv5bma8ZJ7rvKl31lwfXcYH&sso_reload=true" target="__blank">Correo Institucional</b-nav-item>
-           
-        </b-navbar-nav>
-        <!-- Right aligned nav items -->
-        <b-navbar-nav class="ml-auto">
-          <!-- <b-btn
-            @click="
-              nuevaruta('https://www.facebook.com/gimnasioguatiquia.edu.co')
-            "
-            class="f1"><b-icon icon="facebook" font-scale="1"></b-icon></b-btn>
+        </span>
+        <span class="site-brand__name">
+          <strong>Gimnasio Integral Guatiquía</strong>
+          <small>Formación integral · Comunidad educativa</small>
+        </span>
+      </RouterLink>
 
-          <b-btn
-            @click="
-              nuevaruta(
-                'https://www.youtube.com/channel/UCA-uViVcw5eRX70yLo1EgUw'
-              )
-            "
-            class="y1"><b-icon icon="youtube" font-scale="1"></b-icon></b-btn> -->
-          
-          <!--<b-btn to="/plataformas" class="btn-presentacion"
-            ><span class="icon-books" aria-hidden="true"></span> Saberes</b-btn>-->
-            
-            <b-btn @click="
-              nuevaruta(
-                'https://auth.sistemasaberes.com/login/new'
-              )
-            " class="btn-presentacion"><span class="icon-books" aria-hidden="true"></span>Campus Virtual</b-btn>
-          
-          <b-btn @click="
-              nuevaruta(
-                'https://normacolombia.ingeniat.com/login/tipo'
-              )
-            " class="y2"><span class="icon-calculator" aria-hidden="true"></span>Plataforma EDUCA</b-btn>
+      <button
+        class="site-menu-toggle"
+        type="button"
+        :aria-expanded="menuOpen"
+        aria-controls="site-primary-navigation"
+        @click="menuOpen = !menuOpen"
+      >
+        <span class="site-menu-toggle__icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>{{ menuOpen ? "Cerrar" : "Menú" }}</span>
+      </button>
 
-            <b-btn @click="
-              nuevaruta(
-                'https://api.whatsapp.com/send?phone=573192098659&app=facebook&entry_point=page_cta&fbclid=IwAR3_JrkhZ3_PrRMcdBkXuKZ4cWh1PKDE2LEnfVQj82pzyS0C6oRpdlU0rIU'
-              )
-            " class="btn-presentacion"><span class="icon-whatsapp" aria-hidden="true"></span> Whatsapp</b-btn>
+      <div class="site-header__actions" aria-label="Servicios en línea">
+        <a
+          v-for="tool in onlineTools"
+          :key="tool.label"
+          class="site-action-link"
+          :href="tool.href"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ tool.label }}
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
 
-            <b-btn @click="
-              nuevaruta(
-                'https://www.mipagoamigo.com/MPA_WebSite/ServicePayments/StartPayment'
-              )
-            " class="btn-pagovirtual"><b-icon icon="credit-card" font-scale="1"></b-icon> Pago Virual</b-btn>
-            
-            <!-- 
-https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/banco-avvillas/resultado-busqueda/realizar-pago?idConv=00016382&origen=buscar
-<b-btn to="/pagovirtual" class="btn-pagovirtual"
-            ><b-icon icon="credit-card" font-scale="1"></b-icon> Pago Virual</b-btn> -->
-
-
-        </b-navbar-nav>
-      </b-collapse>
-    </b-navbar>
-  </div>
+    <nav
+      id="site-primary-navigation"
+      class="site-primary-nav"
+      :class="{ 'site-primary-nav--open': menuOpen }"
+      aria-label="Navegación principal"
+    >
+      <div class="site-container site-primary-nav__inner">
+        <RouterLink
+          v-for="link in primaryLinks"
+          :key="link.to"
+          class="site-primary-nav__link"
+          :to="link.to"
+          @click="closeMenu"
+        >
+          <span class="site-primary-nav__icon" :class="link.icon" aria-hidden="true"></span>
+          {{ link.label }}
+        </RouterLink>
+        <a
+          class="site-primary-nav__link"
+          :href="correoInstitucional"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="site-primary-nav__icon icon-envelop" aria-hidden="true"></span>
+          Correo Institucional
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </nav>
+  </header>
 </template>
 
 <script>
+const primaryLinks = [
+  { label: "El Colegio", to: "/colegio", icon: "icon-office" },
+  { label: "Áreas del Saber", to: "/areas", icon: "icon-books" },
+  { label: "Orientación y Psicología", to: "/escolares", icon: "icon-lifebuoy" },
+  { label: "Sedes", to: "/sedes", icon: "icon-location2" },
+  { label: "Admisiones", to: "/nadmisiones", icon: "icon-file-text" },
+  { label: "Rectoría", to: "/rectoria", icon: "icon-user-tie" },
+  { label: "Capacitaciones", to: "/plataformas", icon: "icon-display" },
+  { label: "Block Institucional", to: "/blockinstitucional", icon: "icon-blog" }
+];
+
+const onlineTools = [
+  {
+    label: "Campus Virtual",
+    href: "https://auth.sistemasaberes.com/login/new"
+  },
+  {
+    label: "Plataforma EDUCA",
+    href: "https://normacolombia.ingeniat.com/login/tipo"
+  },
+  {
+    label: "WhatsApp",
+    href: "https://api.whatsapp.com/send?phone=573192098659&app=facebook&entry_point=page_cta&fbclid=IwAR3_JrkhZ3_PrRMcdBkXuKZ4cWh1PKDE2LEnfVQj82pzyS0C6oRpdlU0rIU"
+  },
+  {
+    label: "Pago Virtual",
+    href: "https://www.mipagoamigo.com/MPA_WebSite/ServicePayments/StartPayment"
+  }
+];
+
 export default {
   name: "Menux",
   data() {
     return {
-      // se debe colocar registros en base de datos
-      menuprincipal: {
-        menom: [
-          "El Colegio",
-          "Areas del Saber",
-        ],
-        menruta: [
-          "/colegio", 
-          "/areas", 
-          "/escolares", 
-          "/sedes", 
-          "/nadmisiones",
-          "/contactos"
-          ]
-      }
+      menuOpen: false,
+      primaryLinks,
+      onlineTools,
+      correoInstitucional:
+        "https://login.microsoftonline.com/common/oauth2/authorize?client_id=00000002-0000-0ff1-ce00-000000000000&redirect_uri=https%3a%2f%2foutlook.office.com%2fowa%2f&resource=00000002-0000-0ff1-ce00-000000000000&response_mode=form_post&response_type=code+id_token&scope=openid&msafed=0&client-request-id=64be7ed2-0ce8-4fbc-a100-b7f0e3a939df&protectedtoken=true&domain_hint=gimnasioguatiquia.edu.co&nonce=637082168660821517.b621fb21-6bc1-48ec-a4fd-aa2e0d94e45b&state=FYvJDYAgEABBW7ANjkVYsJwFlsSEyMMY2xcfM_MaKYRYJ8tE2ikRcY82OcCE-DdA1BkdtOxAYS6gfOKiyLeqiBzbenj2Icv5bma8ZJ7rvKl31lwfXcYH&sso_reload=true"
     };
   },
   methods: {
     baseUrl() {
-			return process.env.BASE_URL;
-		},
-
-    nuevaruta(ruta) {
-      window.open(ruta, "_blank");
+      return import.meta.env.BASE_URL;
+    },
+    closeMenu() {
+      this.menuOpen = false;
     }
   }
 };
 </script>
-
-<style>
-.navbar-light .navbar-nav .nav-link:hover {
-  color: rgba(15, 78, 12, 0.7);
-}
-
-.navbar {
-  box-shadow: 0px 0px 10px rgb(184, 182, 182);
-}
-.navbar-light .navbar-nav .nav-link {
-  color: rgba(0, 0, 0, 0.7);
-}
-.btn-presentacion {
-  background-color: rgba(15, 78, 12, 0.7);
-  margin: 2px;
-}
-.btn-presentacion:hover {
-  background-color: rgba(60, 114, 175, 0.7);
-  margin: 0px;
-  border: 5px solid #eee;
-  -webkit-transition: all 0.5s ease-out;
-  -moz-transition: all 0.5s ease;
-  -ms-transition: all 0.5s ease;
-}
-
-.btn-pagovirtual {
-  background-color: rgba(61, 9, 109, 0.7);
-  margin: 3px;
-}
-.btn-pagovirtual:hover {
-  background-color: rgba(60, 114, 175, 0.7);
-  margin: 0px;
-  border: 6px solid #eee;
-  -webkit-transition: all 0.5s ease-out;
-  -moz-transition: all 0.5s ease;
-  -ms-transition: all 0.5s ease;
-}
-
-.f1 {
-  background-color: rgba(17, 39, 233, 0.7);
-  color: blanchedalmond;
-  margin: 2px;
-}
-.f1:hover {
-  background-color: rgba(17, 39, 233, 0.7);
-  color: blanchedalmond;
-  margin: 0px;
-  border: 5px solid #eee;
-  -webkit-transition: all 0.5s ease-out;
-  -moz-transition: all 0.5s ease;
-  -ms-transition: all 0.5s ease;
-}
-.y1 {
-  background-color: rgba(231, 18, 18, 0.7);
-  color: blanchedalmond;
-  margin: 2px;
-}
-.y1:hover {
-  background-color: rgba(231, 18, 18, 0.7);
-  color: blanchedalmond;
-  margin: 0px;
-  border: 5px solid #eee;
-  -webkit-transition: all 0.5s ease-out;
-  -moz-transition: all 0.5s ease;
-  -ms-transition: all 0.5s ease;
-}
-
-.y2{
-  background-color: rgba(18, 103, 231, 0.7);
-  color: blanchedalmond;
-  margin: 2px;
-}
-.y2:hover {
-  background-color: rgba(27, 7, 116, 0.7);
-  color: blanchedalmond;
-  margin: 0px;
-  border: 5px solid #eee;
-  -webkit-transition: all 0.5s ease-out;
-  -moz-transition: all 0.5s ease;
-  -ms-transition: all 0.5s ease;
-}
-.menucabeza{
-  opacity: 0.9;
-}
-.dlogo{
-  position:absolute;
-  left: 10px;
-  top: 0px;
-  background-color: rgb(213, 210, 210);
-}
-
-
-@media (max-width: 990px), handheld and (orientation: landscape){  
-  .dlogo{
-    position:unset;
-    left: 0px;
-    top:  0px;
-    background-color:transparent; 
-    padding: 0px;
-    margin: 0px;
-  }
-  .logo {
-    width: 30% !important;
-    padding: 0px !important;
-  }
-}
-</style>
