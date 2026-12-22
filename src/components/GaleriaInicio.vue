@@ -2,7 +2,7 @@
   <section class="home-gallery" aria-labelledby="home-gallery-title">
     <div class="home-gallery__heading">
       <div>
-        <h2 id="home-gallery-title">la comunidad Gimnasta.</h2>
+        <h2 id="home-gallery-title">La comunidad Gimnasta.</h2>
       </div>
       <div v-if="photos.length > visibleCount" class="home-gallery__controls" aria-label="Controles de galería">
         <button type="button" aria-label="Fotos anteriores" @click="move(-1)">←</button>
