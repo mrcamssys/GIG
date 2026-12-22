@@ -27,6 +27,8 @@
       <span class="home-hero__signature" aria-hidden="true">GIG</span>
     </section>
 
+    <GaleriaInicio />
+
     <section class="home-story" aria-labelledby="home-story-title">
       <div class="home-story__copy">
         <p class="home-eyebrow">Nuestro proyecto educativo</p>
@@ -156,8 +158,6 @@
         </div>
       </article>
     </section>
-
-    <GaleriaInicio />
 
     <section class="home-community" aria-label="Admisiones">
       <article class="home-community__admissions">

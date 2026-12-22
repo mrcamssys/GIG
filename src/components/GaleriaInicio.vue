@@ -14,7 +14,7 @@
     <p v-if="loading" class="home-gallery__status" role="status">Cargando las fotos más recientes…</p>
     <p v-else-if="error" class="home-gallery__status" role="status">No fue posible cargar la galería.</p>
     <p v-else-if="!photos.length" class="home-gallery__status">La galería no tiene fotos disponibles por el momento.</p>
-    <div v-else class="home-gallery__grid" aria-live="polite">
+    <TransitionGroup v-else tag="div" name="gallery-photo" class="home-gallery__grid" aria-live="polite">
       <a
         v-for="photo in visiblePhotos"
         :key="photo.id"
@@ -31,9 +31,8 @@
           @load="onImageLoad(photo, $event)"
           @error="onImageError(photo, $event)"
         >
-        <span class="home-gallery__caption">{{ photo.name }}</span>
       </a>
-    </div>
+    </TransitionGroup>
   </section>
 </template>
 
@@ -194,6 +193,21 @@ export default {
   aspect-ratio: 4 / 3;
 }
 
+.gallery-photo-enter-active,
+.gallery-photo-leave-active {
+  transition: opacity 450ms ease, transform 450ms ease;
+}
+
+.gallery-photo-enter-from {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+}
+
+.gallery-photo-leave-to {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+}
+
 .home-gallery__photo img {
   width: 100%;
   height: 100%;
@@ -203,17 +217,6 @@ export default {
 
 .home-gallery__photo:hover img {
   transform: scale(1.04);
-}
-
-.home-gallery__caption {
-  position: absolute;
-  inset: auto 0 0;
-  overflow: hidden;
-  padding: 2.5rem 1rem 0.9rem;
-  background: linear-gradient(transparent, rgba(5, 20, 39, 0.78));
-  font-size: 0.9rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .home-gallery__status {
@@ -247,6 +250,11 @@ export default {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gallery-photo-enter-active,
+  .gallery-photo-leave-active {
+    transition: none;
+  }
+
   .home-gallery__photo img {
     transition: none;
   }
