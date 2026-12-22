@@ -20,11 +20,14 @@
           activos los espacios de participación del Gobierno Escolar.
         </p>
       </div>
-      <div class="rectoria-profile__monogram" aria-label="Rectoría del Gimnasio Integral Guatiquía">
-        <span class="icon-user-tie" aria-hidden="true"></span>
-        <strong>Rectoría</strong>
-        <small>Gimnasio Integral Guatiquía</small>
-      </div>
+      <figure class="rectoria-profile__portrait">
+        <img
+          :src="baseUrl() + 'fondos/rectora.jpg'"
+          alt="Lic. Rubiela Angel Galvis, rectora del Gimnasio Integral Guatiquía"
+          loading="lazy"
+        >
+        <figcaption>Lic. Rubiela Angel Galvis · Rectora</figcaption>
+      </figure>
     </section>
 
     <section class="rectoria-pedagogy" aria-labelledby="rectoria-pedagogy-title">
@@ -167,6 +170,11 @@ export default {
   name: "ColegioRectoria",
   data() {
     return { functionGroups };
+  },
+  methods: {
+    baseUrl() {
+      return import.meta.env.BASE_URL;
+    }
   }
 };
 </script>

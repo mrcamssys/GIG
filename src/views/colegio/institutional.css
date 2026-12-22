@@ -563,39 +563,29 @@
   font-weight: 700;
 }
 
-.rectoria-profile__monogram {
-  display: flex;
-  min-height: 230px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  padding: 1.25rem;
+.rectoria-profile__portrait {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
   border: 1px solid rgba(23, 74, 62, 0.2);
   border-radius: 16px;
+  background: #fff;
+}
+
+.rectoria-profile__portrait img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.rectoria-profile__portrait figcaption {
+  padding: 0.75rem 1rem;
   color: var(--college-blue-dark);
-  background: linear-gradient(140deg, #fff, #e8f2ed);
+  font-size: 0.82rem;
+  font-weight: 700;
   text-align: center;
-}
-
-.rectoria-profile__monogram > span {
-  display: grid;
-  width: 76px;
-  height: 76px;
-  place-items: center;
-  border-radius: 50%;
-  color: #fff;
-  background: var(--college-green);
-  font-size: 2rem;
-}
-
-.rectoria-profile__monogram strong {
-  font-size: 0.95rem;
-}
-
-.rectoria-profile__monogram small {
-  color: var(--college-muted);
-  font-size: 0.78rem;
 }
 
 .rectoria-functions {
