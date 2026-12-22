@@ -195,17 +195,21 @@ export default {
 
 .gallery-photo-enter-active,
 .gallery-photo-leave-active {
-  transition: opacity 450ms ease, transform 450ms ease;
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.gallery-photo-move {
+  transition: transform 500ms ease;
 }
 
 .gallery-photo-enter-from {
   opacity: 0;
-  transform: translateY(12px) scale(0.98);
+  transform: translateX(36px);
 }
 
 .gallery-photo-leave-to {
   opacity: 0;
-  transform: translateY(-8px) scale(0.98);
+  transform: translateX(-36px);
 }
 
 .home-gallery__photo img {
@@ -251,7 +255,8 @@ export default {
 
 @media (prefers-reduced-motion: reduce) {
   .gallery-photo-enter-active,
-  .gallery-photo-leave-active {
+  .gallery-photo-leave-active,
+  .gallery-photo-move {
     transition: none;
   }
 
