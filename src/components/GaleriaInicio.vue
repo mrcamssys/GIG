@@ -24,7 +24,13 @@
         :rel="photo.webUrl ? 'noopener noreferrer' : undefined"
         :aria-label="`Abrir foto: ${photo.name}`"
       >
-        <img :src="photo.imageUrl" :alt="photo.name" loading="lazy">
+        <img
+          :src="photo.imageUrl"
+          :alt="photo.name"
+          loading="lazy"
+          @load="onImageLoad(photo, $event)"
+          @error="onImageError(photo, $event)"
+        >
         <span class="home-gallery__caption">{{ photo.name }}</span>
       </a>
     </div>
@@ -68,13 +74,24 @@ export default {
     async loadPhotos() {
       try {
         const response = await fetch("/.netlify/functions/comunicados");
-        if (!response.ok) throw new Error("Gallery request failed");
+        console.info("[Galería] Respuesta de comunicados:", response.status, response.statusText);
+        if (!response.ok) {
+          throw new Error(`La función de comunicados respondió ${response.status}`);
+        }
         const payload = await response.json();
-        this.photos = (payload.gallery?.photos || [])
+        const galleryPhotos = payload.gallery?.photos || [];
+        console.info("[Galería] Datos recibidos:", {
+          available: payload.gallery?.available,
+          total: galleryPhotos.length,
+          path: payload.gallery?.path
+        });
+        this.photos = galleryPhotos
           .filter((photo) => photo.imageUrl)
           .sort((a, b) => new Date(b.lastModifiedDateTime) - new Date(a.lastModifiedDateTime))
           .slice(0, 5);
-      } catch {
+        console.info("[Galería] Fotos listas para mostrar:", this.photos.map(({ name, imageUrl }) => ({ name, imageUrl })));
+      } catch (error) {
+        console.error("[Galería] Error al consultar la función de comunicados:", error);
         this.error = true;
       } finally {
         this.loading = false;
@@ -83,6 +100,22 @@ export default {
     move(direction) {
       if (!this.photos.length) return;
       this.currentIndex = (this.currentIndex + direction + this.photos.length) % this.photos.length;
+    },
+    onImageLoad(photo, event) {
+      const image = event.currentTarget;
+      console.info("[Galería] Imagen cargada:", {
+        name: photo.name,
+        url: photo.imageUrl,
+        width: image.naturalWidth,
+        height: image.naturalHeight
+      });
+    },
+    onImageError(photo, event) {
+      console.error("[Galería] Falló la carga de imagen:", {
+        name: photo.name,
+        url: photo.imageUrl,
+        elementSrc: event.currentTarget.src
+      });
     }
   }
 };
