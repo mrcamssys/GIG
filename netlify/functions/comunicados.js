@@ -120,7 +120,6 @@ async function getFolderItems(folderId, accessToken) {
   );
 
   nextUrl.searchParams.set("$select", "id,name,createdDateTime,lastModifiedDateTime,file,folder,size");
-  nextUrl.searchParams.set("$orderby", "createdDateTime desc");
   nextUrl.searchParams.set("$top", "200");
 
   while (nextUrl) {
@@ -161,7 +160,7 @@ async function getGallery(accessToken) {
         size: item.size,
         mimeType: item.file?.mimeType || null
       }))
-      .sort((a, b) => new Date(b.lastModifiedDateTime) - new Date(a.lastModifiedDateTime));
+      .sort((a, b) => new Date(b.createdDateTime) - new Date(a.createdDateTime));
 
     return {
       name: "Galería institucional",
