@@ -295,7 +295,7 @@ async function getGallery(folderPath, accessToken) {
           id: item.id,
           name: item.name,
           webUrl: publicLink,
-          imageUrl: item["@microsoft.graph.downloadUrl"] || null,
+          imageUrl: `/.netlify/functions/galeria-imagen?id=${encodeURIComponent(item.id)}`,
           publicLinkAvailable: Boolean(publicLink),
           lastModifiedDateTime:
             item.lastModifiedDateTime,
