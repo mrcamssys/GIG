@@ -75,8 +75,8 @@
                     {{ document.name }}
                     <span class="visually-hidden"> (se abre en OneDrive)</span>
                   </a>
-                  <time :datetime="document.lastModifiedDateTime">
-                    Actualizado {{ formatDate(document.lastModifiedDateTime) }}
+                  <time :datetime="document.createdDateTime">
+                    Subido {{ formatDate(document.createdDateTime) }}
                   </time>
                 </div>
                 <span class="icon-new-tab comunicados-document__link-icon" aria-hidden="true"></span>

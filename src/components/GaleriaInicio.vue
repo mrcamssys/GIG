@@ -10,28 +10,37 @@
       </div>
     </div>
 
-    <p v-if="loading" class="home-gallery__status" role="status">Cargando las fotos más recientes…</p>
+    <div v-if="loading" class="home-gallery__loading" role="status" aria-live="polite">
+      <img :src="logoUrl()" alt="" class="home-gallery__loading-logo">
+      <span>Cargando las fotos más recientes…</span>
+    </div>
     <p v-else-if="error" class="home-gallery__status" role="status">No fue posible cargar la galería.</p>
     <p v-else-if="!photos.length" class="home-gallery__status">La galería no tiene fotos disponibles por el momento.</p>
-    <TransitionGroup v-else tag="div" name="gallery-photo" class="home-gallery__grid" aria-live="polite">
-      <a
-        v-for="photo in visiblePhotos"
-        :key="photo.id"
-        class="home-gallery__photo"
-        :href="photo.webUrl || photo.imageUrl || undefined"
-        :target="photo.webUrl ? '_blank' : undefined"
-        :rel="photo.webUrl ? 'noopener noreferrer' : undefined"
-        :aria-label="`Abrir foto: ${photo.name}`"
+    <div v-else class="home-gallery__grid" aria-live="polite">
+      <Transition
+        v-for="(photo, slot) in visiblePhotos"
+        :key="slot"
+        name="gallery-photo"
+        mode="out-in"
       >
-        <img
-          :src="photo.imageUrl"
-          :alt="photo.name"
-          loading="lazy"
-          @load="onImageLoad(photo, $event)"
-          @error="onImageError(photo, $event)"
+        <a
+          :key="photo.id"
+          class="home-gallery__photo"
+          :href="photo.webUrl || photo.imageUrl || undefined"
+          :target="photo.webUrl ? '_blank' : undefined"
+          :rel="photo.webUrl ? 'noopener noreferrer' : undefined"
+          :aria-label="`Abrir foto: ${photo.name}`"
         >
-      </a>
-    </TransitionGroup>
+          <img
+            :src="photo.imageUrl"
+            :alt="photo.name"
+            loading="lazy"
+            @load="onImageLoad(photo, $event)"
+            @error="onImageError(photo, $event)"
+          >
+        </a>
+      </Transition>
+    </div>
   </section>
 </template>
 
@@ -69,6 +78,9 @@ export default {
     window.clearInterval(this.timer);
   },
   methods: {
+    logoUrl() {
+      return `${import.meta.env.BASE_URL}logos/logo.png`;
+    },
     async loadPhotos() {
       try {
         const response = await fetch("/.netlify/functions/comunicados");
@@ -85,7 +97,7 @@ export default {
         });
         this.photos = galleryPhotos
           .filter((photo) => photo.imageUrl)
-          .sort((a, b) => new Date(b.lastModifiedDateTime) - new Date(a.lastModifiedDateTime))
+          .sort((a, b) => new Date(b.createdDateTime) - new Date(a.createdDateTime))
           .slice(0, 5);
         console.info("[Galería] Fotos listas para mostrar:", this.photos.map(({ name, imageUrl }) => ({ name, imageUrl })));
       } catch (error) {
@@ -181,6 +193,28 @@ export default {
   margin: 0 auto;
 }
 
+.home-gallery__loading {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: #526579;
+}
+
+.home-gallery__loading-logo {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+  animation: gallery-logo-loading 1.4s ease-in-out infinite;
+}
+
+@keyframes gallery-logo-loading {
+  0%, 100% { opacity: 0.55; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
 .home-gallery__photo {
   position: relative;
   display: block;
@@ -195,10 +229,6 @@ export default {
 .gallery-photo-enter-active,
 .gallery-photo-leave-active {
   transition: opacity 500ms ease, transform 500ms ease;
-}
-
-.gallery-photo-move {
-  transition: transform 500ms ease;
 }
 
 .gallery-photo-enter-from {
@@ -255,8 +285,9 @@ export default {
 @media (prefers-reduced-motion: reduce) {
   .gallery-photo-enter-active,
   .gallery-photo-leave-active,
-  .gallery-photo-move {
+  .home-gallery__loading-logo {
     transition: none;
+    animation: none;
   }
 
   .home-gallery__photo img {

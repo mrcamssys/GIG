@@ -56,6 +56,7 @@ exports.handler = async (event) => {
               name: item.name,
               webUrl: publicLink,
               publicLinkAvailable: Boolean(publicLink),
+              createdDateTime: item.createdDateTime,
               lastModifiedDateTime: item.lastModifiedDateTime,
               size: item.size
             };
@@ -63,7 +64,7 @@ exports.handler = async (event) => {
         );
 
         documents.sort(
-          (a, b) => new Date(b.lastModifiedDateTime) - new Date(a.lastModifiedDateTime)
+          (a, b) => new Date(b.createdDateTime) - new Date(a.createdDateTime)
         );
         return { ...folder, documents };
       })
@@ -118,8 +119,8 @@ async function getFolderItems(folderId, accessToken) {
     `${GRAPH_ROOT}/drives/${encodeURIComponent(DRIVE_ID)}/items/${encodeURIComponent(folderId)}/children`
   );
 
-  nextUrl.searchParams.set("$select", "id,name,lastModifiedDateTime,file,folder,size");
-  nextUrl.searchParams.set("$orderby", "lastModifiedDateTime desc");
+  nextUrl.searchParams.set("$select", "id,name,createdDateTime,lastModifiedDateTime,file,folder,size");
+  nextUrl.searchParams.set("$orderby", "createdDateTime desc");
   nextUrl.searchParams.set("$top", "200");
 
   while (nextUrl) {
@@ -155,6 +156,7 @@ async function getGallery(accessToken) {
         id: item.id,
         name: item.name,
         imageUrl: `/.netlify/functions/galeria-imagen?id=${encodeURIComponent(item.id)}`,
+        createdDateTime: item.createdDateTime,
         lastModifiedDateTime: item.lastModifiedDateTime,
         size: item.size,
         mimeType: item.file?.mimeType || null

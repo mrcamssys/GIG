@@ -25,7 +25,7 @@
       <div class="featured-communication__body">
         <p class="featured-communication__eyebrow">{{ document.folderName }}</p>
         <h2 id="featured-communication-title">{{ document.name }}</h2>
-        <p class="featured-communication__date">Publicado {{ formatDate(document.lastModifiedDateTime) }}</p>
+        <p class="featured-communication__date">Publicado {{ formatDate(document.createdDateTime) }}</p>
         <p class="featured-communication__intro">
           Consulta la información completa en el documento institucional.
         </p>
@@ -60,7 +60,7 @@ export default {
         const { folders = [] } = await response.json();
         this.document = folders
           .flatMap((folder) => (folder.documents || []).map((item) => ({ ...item, folderName: folder.name })))
-          .sort((a, b) => new Date(b.lastModifiedDateTime) - new Date(a.lastModifiedDateTime))[0] || null;
+          .sort((a, b) => new Date(b.createdDateTime) - new Date(a.createdDateTime))[0] || null;
       } catch {
         this.document = null;
       }
