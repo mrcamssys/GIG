@@ -157,38 +157,7 @@
       </article>
     </section>
 
-    <section class="home-facebook" aria-labelledby="home-facebook-title">
-      <div class="home-facebook__layout">
-        <div class="home-facebook__content">
-          <p class="home-eyebrow">Galería en Facebook</p>
-          <h2 id="home-facebook-title">Proyectos y momentos de nuestra comunidad.</h2>
-          <p>
-            Mira esta publicación oficial con fotografías de la sustentación
-            de proyectos de programación. Las imágenes permanecen alojadas en Facebook.
-          </p>
-          <a
-            class="home-text-link"
-            href="https://www.facebook.com/gimnasioguatiquia.edu.co/photos"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ver más fotos en Facebook <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="home-facebook__embed">
-          <iframe
-            title="Publicación de Facebook sobre la sustentación de proyectos"
-            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fgimnasioguatiquia.edu.co%2Fposts%2Fpfbid0Sx3NZhBoPfSaxQNjqmxqbxNFMAt5cNrESThcxww3QrGMLujCCGPTmNzvKDBaT2M7l&show_text=true&width=500"
-            width="500"
-            height="760"
-            loading="lazy"
-            scrolling="no"
-            frameborder="0"
-            allow="encrypted-media"
-          ></iframe>
-        </div>
-      </div>
-    </section>
+    <GaleriaInicio />
 
     <section class="home-community" aria-label="Admisiones">
       <article class="home-community__admissions">
@@ -220,6 +189,7 @@
 
 <script>
 import ComunicadoDestacado from "../components/ComunicadoDestacado.vue";
+import GaleriaInicio from "../components/GaleriaInicio.vue";
 
 const quickLinks = [
   { label: "El Colegio", to: "/colegio", icon: "icon-office" },
@@ -228,8 +198,7 @@ const quickLinks = [
   { label: "Comunicados", to: "/sedes", icon: "icon-file-text" },
   { label: "Admisiones", to: "/nadmisiones", icon: "icon-file-text" },
   { label: "Rectoría", to: "/rectoria", icon: "icon-user-tie" },
-  { label: "Capacitaciones", to: "/plataformas", icon: "icon-display" },
-  { label: "Block Institucional", to: "/blockinstitucional", icon: "icon-blog" }
+  { label: "Capacitaciones", to: "/plataformas", icon: "icon-display" }
 ];
 
 const videos = [
@@ -245,7 +214,8 @@ const videos = [
 export default {
   name: "Home",
   components: {
-    ComunicadoDestacado
+    ComunicadoDestacado,
+    GaleriaInicio
   },
   data() {
     return {

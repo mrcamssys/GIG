@@ -70,16 +70,6 @@ const routes = [
     component: () => import("../views/Plataformas.vue")
   },
   {
-    path: "/blockinstitucional",
-    name: "block GIG",
-    component: () => import("../views/pagovirtual.vue")
-  },
-  {
-    path: "/blockinstitucional/:url",
-    name: "block GIG url",
-    component: () => import("../views/pagovirtual.vue")
-  },
-  {
     path: "/404",
     name: "not-found",
     meta: { title: "Página no encontrada", status: "notFound" },

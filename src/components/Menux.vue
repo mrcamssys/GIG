@@ -94,8 +94,7 @@ const primaryLinks = [
   { label: "Comunicados", to: "/sedes", icon: "icon-file-text" },
   { label: "Admisiones", to: "/nadmisiones", icon: "icon-file-text" },
   { label: "Rectoría", to: "/rectoria", icon: "icon-user-tie" },
-  { label: "Capacitaciones", to: "/plataformas", icon: "icon-display" },
-  { label: "Block Institucional", to: "/blockinstitucional", icon: "icon-blog" }
+  { label: "Capacitaciones", to: "/plataformas", icon: "icon-display" }
 ];
 
 const onlineTools = [

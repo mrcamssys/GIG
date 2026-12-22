@@ -295,6 +295,7 @@ async function getGallery(folderPath, accessToken) {
           id: item.id,
           name: item.name,
           webUrl: publicLink,
+          imageUrl: item["@microsoft.graph.downloadUrl"] || null,
           publicLinkAvailable: Boolean(publicLink),
           lastModifiedDateTime:
             item.lastModifiedDateTime,
