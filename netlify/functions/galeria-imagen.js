@@ -1,5 +1,6 @@
 const GRAPH_ROOT = "https://graph.microsoft.com/v1.0";
 const DRIVE_ID = "b!HnZCy75dd06x8SNrciHnDJt71-nvT2JHtNdFkebfUX0nHBuVStrEQaMvfCcvgcoA";
+const GALLERY_FOLDER_ID = "01YFUOFGWSTDXXRCF3G5C2NGXFTSR5KP2Z";
 
 exports.handler = async (event) => {
   const itemId = event.queryStringParameters?.id;
@@ -40,8 +41,7 @@ exports.handler = async (event) => {
     );
     if (!itemResponse.ok) throw new Error("Gallery item lookup failed");
     const item = await itemResponse.json();
-    const parentPath = item.parentReference?.path || "";
-    if (!item.file || !parentPath.endsWith("/root:/Compartidos/galeria")) {
+    if (!item.file || item.parentReference?.id !== GALLERY_FOLDER_ID) {
       return { statusCode: 404, body: "Imagen no encontrada." };
     }
 
