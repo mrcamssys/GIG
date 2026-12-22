@@ -1,0 +1,221 @@
+<template>
+  <section class="home-gallery" aria-labelledby="home-gallery-title">
+    <div class="home-gallery__heading">
+      <div>
+        <p class="home-gallery__eyebrow">Galería institucional</p>
+        <h2 id="home-gallery-title">Momentos de nuestra comunidad.</h2>
+      </div>
+      <div v-if="photos.length > visibleCount" class="home-gallery__controls" aria-label="Controles de galería">
+        <button type="button" aria-label="Fotos anteriores" @click="move(-1)">←</button>
+        <button type="button" aria-label="Fotos siguientes" @click="move(1)">→</button>
+      </div>
+    </div>
+
+    <p v-if="loading" class="home-gallery__status" role="status">Cargando las fotos más recientes…</p>
+    <p v-else-if="error" class="home-gallery__status" role="status">No fue posible cargar la galería.</p>
+    <p v-else-if="!photos.length" class="home-gallery__status">La galería no tiene fotos disponibles por el momento.</p>
+    <div v-else class="home-gallery__grid" aria-live="polite">
+      <a
+        v-for="photo in visiblePhotos"
+        :key="photo.id"
+        class="home-gallery__photo"
+        :href="photo.webUrl || photo.imageUrl || undefined"
+        :target="photo.webUrl ? '_blank' : undefined"
+        :rel="photo.webUrl ? 'noopener noreferrer' : undefined"
+        :aria-label="`Abrir foto: ${photo.name}`"
+      >
+        <img :src="photo.imageUrl" :alt="photo.name" loading="lazy">
+        <span class="home-gallery__caption">{{ photo.name }}</span>
+      </a>
+    </div>
+  </section>
+</template>
+
+<script>
+const VISIBLE_COUNT = 3;
+
+export default {
+  name: "GaleriaInicio",
+  data() {
+    return {
+      photos: [],
+      currentIndex: 0,
+      loading: true,
+      error: false,
+      timer: null,
+      visibleCount: VISIBLE_COUNT
+    };
+  },
+  computed: {
+    visiblePhotos() {
+      if (!this.photos.length) return [];
+      const count = Math.min(this.visibleCount, this.photos.length);
+      return Array.from({ length: count }, (_, offset) =>
+        this.photos[(this.currentIndex + offset) % this.photos.length]
+      );
+    }
+  },
+  async mounted() {
+    await this.loadPhotos();
+    if (this.photos.length > this.visibleCount) {
+      this.timer = window.setInterval(() => this.move(1), 5000);
+    }
+  },
+  beforeUnmount() {
+    window.clearInterval(this.timer);
+  },
+  methods: {
+    async loadPhotos() {
+      try {
+        const response = await fetch("/.netlify/functions/comunicados");
+        if (!response.ok) throw new Error("Gallery request failed");
+        const payload = await response.json();
+        this.photos = (payload.gallery?.photos || [])
+          .filter((photo) => photo.imageUrl)
+          .sort((a, b) => new Date(b.lastModifiedDateTime) - new Date(a.lastModifiedDateTime))
+          .slice(0, 5);
+      } catch {
+        this.error = true;
+      } finally {
+        this.loading = false;
+      }
+    },
+    move(direction) {
+      if (!this.photos.length) return;
+      this.currentIndex = (this.currentIndex + direction + this.photos.length) % this.photos.length;
+    }
+  }
+};
+</script>
+
+<style scoped>
+.home-gallery {
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 7vw, 7rem);
+  color: #102a57;
+  background: #f4f7f6;
+}
+
+.home-gallery__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 auto 1.5rem;
+  max-width: 1200px;
+}
+
+.home-gallery__eyebrow {
+  margin: 0 0 0.45rem;
+  color: #087f5b;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-gallery h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  font-weight: 500;
+}
+
+.home-gallery__controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.home-gallery__controls button {
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid #102a57;
+  border-radius: 50%;
+  color: #102a57;
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.home-gallery__controls button:hover,
+.home-gallery__controls button:focus-visible {
+  color: #fff;
+  background: #102a57;
+}
+
+.home-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.home-gallery__photo {
+  position: relative;
+  display: block;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #fff;
+  background: #dce5e1;
+  aspect-ratio: 4 / 3;
+}
+
+.home-gallery__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+
+.home-gallery__photo:hover img {
+  transform: scale(1.04);
+}
+
+.home-gallery__caption {
+  position: absolute;
+  inset: auto 0 0;
+  overflow: hidden;
+  padding: 2.5rem 1rem 0.9rem;
+  background: linear-gradient(transparent, rgba(5, 20, 39, 0.78));
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-gallery__status {
+  max-width: 1200px;
+  margin: 1rem auto 0;
+  color: #526579;
+}
+
+@media (max-width: 760px) {
+  .home-gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-gallery__photo:last-child:nth-child(odd) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-gallery__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-gallery__photo:not(:first-child) {
+    display: none;
+  }
+
+  .home-gallery__photo {
+    min-height: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-gallery__photo img {
+    transition: none;
+  }
+}
+</style>
