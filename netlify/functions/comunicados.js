@@ -15,6 +15,10 @@ const FOLDERS = [
   }
 ];
 
+// Carpeta de fotografías dentro del OneDrive institucional
+const GALLERY_PATH = "Compartidos/galeria";
+
+// Límite de solicitudes simultáneas
 const LINK_CONCURRENCY = 5;
 
 exports.handler = async (event) => {
@@ -52,6 +56,10 @@ exports.handler = async (event) => {
       clientSecret
     });
 
+    // ==========================================
+    // 1. OBTENER COMUNICADOS
+    // ==========================================
+
     const folders = await Promise.all(
       FOLDERS.map(async (folder) => {
         const items = await getFolderItems(
@@ -59,23 +67,27 @@ exports.handler = async (event) => {
           accessToken
         );
 
-        const files = items.filter((item) => item.file);
+        const files = items.filter(
+          (item) => item.file
+        );
 
         const documents = await mapWithConcurrency(
           files,
           LINK_CONCURRENCY,
           async (item) => {
-            const publicLink = await createAnonymousViewLink(
-              item.id,
-              accessToken
-            );
+            const publicLink =
+              await createAnonymousViewLink(
+                item.id,
+                accessToken
+              );
 
             return {
               id: item.id,
               name: item.name,
               webUrl: publicLink,
               publicLinkAvailable: Boolean(publicLink),
-              lastModifiedDateTime: item.lastModifiedDateTime,
+              lastModifiedDateTime:
+                item.lastModifiedDateTime,
               size: item.size
             };
           }
@@ -94,9 +106,25 @@ exports.handler = async (event) => {
       })
     );
 
+    // ==========================================
+    // 2. OBTENER GALERÍA DE IMÁGENES
+    // ==========================================
+
+    const gallery = await getGallery(
+      GALLERY_PATH,
+      accessToken
+    );
+
+    // ==========================================
+    // 3. RESPUESTA DE LA API
+    // ==========================================
+
     return response(
       200,
-      { folders },
+      {
+        folders,
+        gallery
+      },
       {
         "Cache-Control": "public, max-age=120, s-maxage=120"
       }
@@ -114,6 +142,10 @@ exports.handler = async (event) => {
     });
   }
 };
+
+// ==========================================
+// AUTENTICACIÓN MICROSOFT GRAPH
+// ==========================================
 
 async function getAccessToken({
   tenantId,
@@ -157,6 +189,10 @@ async function getAccessToken({
 
   return tokenData.access_token;
 }
+
+// ==========================================
+// OBTENER ARCHIVOS DE CARPETA POR ID
+// ==========================================
 
 async function getFolderItems(folderId, accessToken) {
   const items = [];
@@ -205,6 +241,164 @@ async function getFolderItems(folderId, accessToken) {
   return items;
 }
 
+// ==========================================
+// GALERÍA DE IMÁGENES
+// ==========================================
+
+async function getGallery(folderPath, accessToken) {
+  try {
+    const items = await getFolderItemsByPath(
+      folderPath,
+      accessToken
+    );
+
+    // Filtrar exclusivamente archivos de imagen
+    const images = items.filter((item) => {
+      if (!item.file) {
+        return false;
+      }
+
+      const mimeType = (
+        item.file.mimeType || ""
+      ).toLowerCase();
+
+      const extension = (
+        item.name || ""
+      ).split(".").pop().toLowerCase();
+
+      return (
+        mimeType.startsWith("image/") ||
+        [
+          "jpg",
+          "jpeg",
+          "png",
+          "gif",
+          "webp",
+          "bmp",
+          "heic"
+        ].includes(extension)
+      );
+    });
+
+    // Crear vínculos públicos de lectura
+    const photos = await mapWithConcurrency(
+      images,
+      LINK_CONCURRENCY,
+      async (item) => {
+        const publicLink =
+          await createAnonymousViewLink(
+            item.id,
+            accessToken
+          );
+
+        return {
+          id: item.id,
+          name: item.name,
+          webUrl: publicLink,
+          publicLinkAvailable: Boolean(publicLink),
+          lastModifiedDateTime:
+            item.lastModifiedDateTime,
+          size: item.size,
+          mimeType: item.file?.mimeType || null
+        };
+      }
+    );
+
+    photos.sort(
+      (a, b) =>
+        new Date(b.lastModifiedDateTime) -
+        new Date(a.lastModifiedDateTime)
+    );
+
+    return {
+      name: "Galería institucional",
+      path: folderPath,
+      available: true,
+      photos
+    };
+
+  } catch (error) {
+    console.error(
+      "Unable to load image gallery",
+      folderPath,
+      error.message
+    );
+
+    return {
+      name: "Galería institucional",
+      path: folderPath,
+      available: false,
+      photos: [],
+      message:
+        "No fue posible acceder a la carpeta de imágenes."
+    };
+  }
+}
+
+// ==========================================
+// OBTENER CARPETA POR RUTA
+// ==========================================
+
+async function getFolderItemsByPath(
+  folderPath,
+  accessToken
+) {
+  const encodedPath = folderPath
+    .split("/")
+    .map((segment) =>
+      encodeURIComponent(segment)
+    )
+    .join("/");
+
+  const items = [];
+
+  let nextUrl = new URL(
+    `${GRAPH_ROOT}/drives/${encodeURIComponent(
+      DRIVE_ID
+    )}/root:/${encodedPath}:/children`
+  );
+
+  nextUrl.searchParams.set(
+    "$select",
+    "id,name,lastModifiedDateTime,file,folder,size"
+  );
+
+  nextUrl.searchParams.set(
+    "$orderby",
+    "lastModifiedDateTime desc"
+  );
+
+  nextUrl.searchParams.set("$top", "200");
+
+  while (nextUrl) {
+    const pageResponse = await fetchGraph(
+      nextUrl.toString(),
+      accessToken
+    );
+
+    if (!pageResponse.ok) {
+      console.error(
+        "Microsoft Graph gallery request failed",
+        pageResponse.status
+      );
+
+      throw new Error("Gallery folder request failed");
+    }
+
+    const page = await pageResponse.json();
+
+    items.push(...(page.value || []));
+
+    nextUrl = page["@odata.nextLink"] || null;
+  }
+
+  return items;
+}
+
+// ==========================================
+// CREAR ENLACE PÚBLICO DE SOLO LECTURA
+// ==========================================
+
 async function createAnonymousViewLink(
   itemId,
   accessToken
@@ -212,7 +406,9 @@ async function createAnonymousViewLink(
   const url =
     `${GRAPH_ROOT}/drives/${encodeURIComponent(
       DRIVE_ID
-    )}/items/${encodeURIComponent(itemId)}/createLink`;
+    )}/items/${encodeURIComponent(
+      itemId
+    )}/createLink`;
 
   try {
     const linkResponse = await fetchGraph(
@@ -242,9 +438,11 @@ async function createAnonymousViewLink(
 
     const permission = await linkResponse.json();
 
-    return permission &&
+    return (
+      permission &&
       permission.link &&
       permission.link.webUrl
+    )
       ? permission.link.webUrl
       : null;
 
@@ -258,6 +456,10 @@ async function createAnonymousViewLink(
     return null;
   }
 }
+
+// ==========================================
+// SOLICITUDES A MICROSOFT GRAPH
+// ==========================================
 
 async function fetchGraph(
   url,
@@ -275,12 +477,17 @@ async function fetchGraph(
   });
 }
 
+// ==========================================
+// CONTROL DE CONCURRENCIA
+// ==========================================
+
 async function mapWithConcurrency(
   items,
   limit,
   mapper
 ) {
   const results = new Array(items.length);
+
   let nextIndex = 0;
 
   async function worker() {
@@ -312,6 +519,10 @@ async function mapWithConcurrency(
 
   return results;
 }
+
+// ==========================================
+// RESPUESTA HTTP
+// ==========================================
 
 function response(
   statusCode,
