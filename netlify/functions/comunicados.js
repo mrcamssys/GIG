@@ -81,7 +81,8 @@ exports.handler = async (event) => {
   } catch (error) {
     console.error("Unable to load OneDrive communications", error.message);
     return response(502, {
-      message: "No fue posible cargar los comunicados. Intenta de nuevo más tarde."
+      message: "No fue posible cargar los comunicados. Intenta de nuevo más tarde.",
+      diagnostic: error.message
     });
   }
 };
@@ -103,7 +104,7 @@ async function getAccessToken({ tenantId, clientId, clientSecret }) {
 
   if (!tokenResponse.ok) {
     console.error("Microsoft identity token request failed", tokenResponse.status);
-    throw new Error("Token request failed");
+    throw new Error(`Microsoft identity token request failed (${tokenResponse.status})`);
   }
 
   const tokenData = await tokenResponse.json();
@@ -126,7 +127,7 @@ async function getFolderItems(folderId, accessToken) {
     const pageResponse = await fetchGraph(nextUrl.toString(), accessToken);
     if (!pageResponse.ok) {
       console.error("Microsoft Graph folder request failed", folderId, pageResponse.status);
-      throw new Error("Folder request failed");
+      throw new Error(`Microsoft Graph folder request failed (${pageResponse.status})`);
     }
 
     const page = await pageResponse.json();

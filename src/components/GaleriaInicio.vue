@@ -17,29 +17,23 @@
     <p v-else-if="error" class="home-gallery__status" role="status">No fue posible cargar la galería.</p>
     <p v-else-if="!photos.length" class="home-gallery__status">La galería no tiene fotos disponibles por el momento.</p>
     <div v-else class="home-gallery__grid" aria-live="polite">
-      <Transition
-        v-for="(photo, slot) in visiblePhotos"
-        :key="slot"
-        name="gallery-photo"
-        mode="out-in"
+      <a
+        v-for="photo in visiblePhotos"
+        :key="`${currentIndex}-${photo.id}`"
+        class="home-gallery__photo"
+        :href="photo.webUrl || photo.imageUrl || undefined"
+        :target="photo.webUrl ? '_blank' : undefined"
+        :rel="photo.webUrl ? 'noopener noreferrer' : undefined"
+        :aria-label="`Abrir foto: ${photo.name}`"
       >
-        <a
-          :key="photo.id"
-          class="home-gallery__photo"
-          :href="photo.webUrl || photo.imageUrl || undefined"
-          :target="photo.webUrl ? '_blank' : undefined"
-          :rel="photo.webUrl ? 'noopener noreferrer' : undefined"
-          :aria-label="`Abrir foto: ${photo.name}`"
+        <img
+          :src="photo.imageUrl"
+          :alt="photo.name"
+          loading="lazy"
+          @load="onImageLoad(photo, $event)"
+          @error="onImageError(photo, $event)"
         >
-          <img
-            :src="photo.imageUrl"
-            :alt="photo.name"
-            loading="lazy"
-            @load="onImageLoad(photo, $event)"
-            @error="onImageError(photo, $event)"
-          >
-        </a>
-      </Transition>
+      </a>
     </div>
   </section>
 </template>
@@ -85,10 +79,10 @@ export default {
       try {
         const response = await fetch("/.netlify/functions/comunicados");
         console.info("[Galería] Respuesta de comunicados:", response.status, response.statusText);
-        if (!response.ok) {
-          throw new Error(`La función de comunicados respondió ${response.status}`);
-        }
         const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.diagnostic || `La función de comunicados respondió ${response.status}`);
+        }
         const galleryPhotos = payload.gallery?.photos || [];
         console.info("[Galería] Datos recibidos:", {
           available: payload.gallery?.available,
@@ -226,19 +220,19 @@ export default {
   aspect-ratio: 4 / 3;
 }
 
-.gallery-photo-enter-active,
-.gallery-photo-leave-active {
-  transition: opacity 500ms ease, transform 500ms ease;
+.home-gallery__photo {
+  animation: gallery-slide-fade 500ms ease both;
 }
 
-.gallery-photo-enter-from {
-  opacity: 0;
-  transform: translateX(36px);
-}
-
-.gallery-photo-leave-to {
-  opacity: 0;
-  transform: translateX(-36px);
+@keyframes gallery-slide-fade {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .home-gallery__photo img {
@@ -283,15 +277,15 @@ export default {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery-photo-enter-active,
-  .gallery-photo-leave-active,
   .home-gallery__loading-logo {
     transition: none;
     animation: none;
   }
 
+  .home-gallery__photo,
   .home-gallery__photo img {
     transition: none;
+    animation: none;
   }
 }
 </style>

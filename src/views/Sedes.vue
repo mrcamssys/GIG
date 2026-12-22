@@ -109,7 +109,10 @@ export default {
       try {
         const result = await fetch("/.netlify/functions/comunicados");
         const payload = await result.json();
-        if (!result.ok) throw new Error(payload.message || "No fue posible cargar los comunicados.");
+        if (!result.ok) {
+          console.error("[Comunicados] Falló la función:", result.status, payload.diagnostic || payload.message);
+          throw new Error(payload.message || "No fue posible cargar los comunicados.");
+        }
         this.folders = payload.folders || [];
       } catch (error) {
         this.error = error.message || "No fue posible cargar los comunicados.";
